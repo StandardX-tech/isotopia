@@ -27,7 +27,7 @@ subroutine checkfiles
   character(len=3)   :: Astr          !
   character(len=4)   :: decaystring   !
   character(len=16)  :: nucpath       !
-  character(len=132) :: pfile         ! parameter file
+  character(len=1024) :: pfile         ! parameter file
 !
 ! ************************ Check cross section files *******************
 !

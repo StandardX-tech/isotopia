@@ -38,7 +38,7 @@ subroutine reactionrates
   implicit none
   character(len=3)   :: Estring          ! string
   character(len=132) :: string           ! line
-  character(len=132) :: specfile        ! 
+  character(len=1024) :: specfile        ! 
   character(len=16) :: reaction   ! reaction
   character(len=15) :: col(7)    ! header
   character(len=15) :: un(7)    ! header
