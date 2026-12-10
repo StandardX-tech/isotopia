@@ -271,8 +271,8 @@ subroutine prodout
         un(7) = 'h'
         Ncol=7
         call write_quantity(id2,quantity)
-        call write_datablock(id2,Ncol,numtime,col,un)
-        do it = 1, numtime
+        call write_datablock(id2,Ncol,Nout,col,un)
+        do it = 1, Nout
           act_out = activity(iz, ia, is, it) * rfac
           specact_out = specactivity(iz, ia, is, it) * rfac / mfac
           yield_out = yield(iz, ia, is, it) * yfac

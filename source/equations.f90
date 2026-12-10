@@ -123,6 +123,16 @@ subroutine equations
     do it = Ntime + 1, numtime
       Tgrid(it) = Tir + (it - Ntime) * dT
     enddo
+    Nout = numtime
+  else
+!
+! Without cooling, the cooling points stay at the end of irradiation (so they hold its inventory, not unset values)
+! and only the irradiation points are written.
+!
+    do it = Ntime + 1, numtime
+      Tgrid(it) = Tir
+    enddo
+    Nout = Ntime
   endif
 !
 ! ******************** Activity ****************************************

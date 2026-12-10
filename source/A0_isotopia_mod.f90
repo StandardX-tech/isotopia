@@ -177,6 +177,7 @@ module A0_isotopia_mod
   real(sgl), dimension(-1:numZ, -1:numA, -1:numisom)       :: sacs         ! spectrum averaged cross section
   real(sgl), dimension(0:numen)                            :: xsrp         ! residual production cross section in mb
   integer                                                  :: Ntime        ! number of time points
+  integer                                                  :: Nout         ! number of time points written to output
   integer, dimension(0:numZ,0:numA,-1:numisom)             :: Tmaxactivity ! time of maximum activity of produced isoto
   integer, dimension(0:numZ,0:numA,-1:numisom,5)           :: Tp           ! irradiation time with maximal yield per time unit
   real(sgl)                                                :: N_0          ! number of original target atoms

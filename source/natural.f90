@@ -202,8 +202,8 @@ subroutine natural
           un(7)='h'
           Ncol=7
           call write_quantity(id2,quantity)
-          call write_datablock(id2,Ncol,numtime,col,un)
-          do it = 1, numtime
+          call write_datablock(id2,Ncol,Nout,col,un)
+          do it = 1, Nout
             Th = Tgrid(it)/hoursec
             act_out = activitynat(iz, ia, is, it) * rfac
             specact_out = specactivitynat(iz, ia, is, it) * rfac / mfac
