@@ -30,7 +30,7 @@ subroutine abundance
   logical            :: lexist    ! logical to determine existence
   character(len=1)   :: ch        ! character
   character(len=4)   :: abchar    ! help variable
-  character(len=132) :: abfile    ! isotopic abundance file
+  character(len=1024) :: abfile    ! isotopic abundance file
   integer            :: i         ! counter
   integer            :: istat     ! level
   integer            :: i2        ! value

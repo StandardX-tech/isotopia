@@ -35,8 +35,8 @@ subroutine crosssections(iz, ia, is)
   logical            :: lexist         ! logical to determine existence
   character(len=7)   :: ZAstring       !
   character(len=132) :: nucfile         ! file with cross sections
-  character(len=132) :: csfile         ! file with cross sections
-  character(len=132) :: pfile          ! parameter file
+  character(len=1024) :: csfile         ! file with cross sections
+  character(len=1024) :: pfile          ! parameter file
   character(len=132) :: string         ! line with parameter value
   character(len=16) :: reaction   ! reaction
   character(len=132) :: topline    ! topline

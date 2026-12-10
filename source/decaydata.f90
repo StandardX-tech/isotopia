@@ -38,7 +38,7 @@ subroutine decaydata
   implicit none
   character(len=4)   :: decaystring !
   character(len=5)   :: rtypstring  ! digits of decay mode RTYP
-  character(len=132) :: decayfile   ! decay data file
+  character(len=1024) :: decayfile   ! decay data file
   character(len=80)  :: string      ! line with parameter value
   integer            :: Ahigh       !
   integer            :: dA          ! change in A for decay mode
