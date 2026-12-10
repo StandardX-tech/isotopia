@@ -29,6 +29,7 @@ subroutine equations
 !              Nisotot, &                         ! number of elemental isotopes produced after irr
 !              N_0, &                             ! number of original target atoms
 !              Ntime, &                           ! number of time points
+!              Nout, &                            ! number of time points written to output
 !              nuc, &                             ! symbol of nucleus
 !              numtime, &                         ! number of time points
 !              reaction_rate, &                   ! reaction rate per isotope
@@ -123,6 +124,17 @@ subroutine equations
     do it = Ntime + 1, numtime
       Tgrid(it) = Tir + (it - Ntime) * dT
     enddo
+    Nout = numtime
+  else
+!
+! Without cooling, only the irradiation points are written, but the cooling pass, the totals and the search for the
+! time of maximum activity still loop over all points: setting the unused ones to Tir makes them hold the inventory
+! at the end of irradiation instead of NaN.
+!
+    do it = Ntime + 1, numtime
+      Tgrid(it) = Tir
+    enddo
+    Nout = Ntime
   endif
 !
 ! ******************** Activity ****************************************
