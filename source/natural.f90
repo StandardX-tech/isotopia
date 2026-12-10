@@ -32,7 +32,7 @@ subroutine natural
 !              Ntime, &     ! number of time points
 !              nuc, &       ! symbol of nucleus
 !              numA, &      ! number of masses
-!              numtime, &   ! number of time points
+!              Nout, &      ! number of time points written to output
 !              numZ, &      ! number of elements
 !              parsym, &    ! symbol of particle
 !              reaction_rate, &     ! production rate per isotope

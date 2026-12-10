@@ -30,7 +30,7 @@ subroutine prodout
 !              N_0, &          ! number of original target atoms
 !              Ntime, &        ! number of time points
 !              nuc, &          ! symbol of nucleus
-!              numtime, &      ! number of time points
+!              Nout, &         ! number of time points written to output
 !              parsym, &       ! symbol of particle
 !              reaction_rate, &  ! reaction rate per isotope
 !              projnum, &      ! number of incident particles [s^ -1]

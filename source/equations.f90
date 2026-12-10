@@ -29,6 +29,7 @@ subroutine equations
 !              Nisotot, &                         ! number of elemental isotopes produced after irr
 !              N_0, &                             ! number of original target atoms
 !              Ntime, &                           ! number of time points
+!              Nout, &                            ! number of time points written to output
 !              nuc, &                             ! symbol of nucleus
 !              numtime, &                         ! number of time points
 !              reaction_rate, &                   ! reaction rate per isotope
