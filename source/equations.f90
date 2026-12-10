@@ -127,8 +127,9 @@ subroutine equations
     Nout = numtime
   else
 !
-! Without cooling, the cooling points stay at the end of irradiation (so they hold its inventory, not unset values)
-! and only the irradiation points are written.
+! Without cooling, only the irradiation points are written, but the cooling pass, the totals and the search for the
+! time of maximum activity still loop over all points: setting the unused ones to Tir makes them hold the inventory
+! at the end of irradiation instead of NaN.
 !
     do it = Ntime + 1, numtime
       Tgrid(it) = Tir
