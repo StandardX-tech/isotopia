@@ -23,7 +23,7 @@
 
  Keyword           Value   Variable     Explanation
 
- user      Arjan Koning    user         user for this calculation
+ user      Unknown User    user         user for this calculation
  source    ISOTOPIA        source       source for this calculation
  format    YANDF-0.4       oformat      format for output
  crosspath /Users/louisbutt/isotopia.libs/   crosspath    directory containing cross sections 
