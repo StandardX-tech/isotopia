@@ -89,8 +89,8 @@ module A0_isotopia_mod
 !
   character(len=10)  :: date     ! date
   character(len=20)  :: libname   ! library name
-  character(len=132) :: crosspath ! directory containing cross sections
-  character(len=132) :: path      ! directory containing files to be read
+  character(len=1024) :: crosspath ! directory containing cross sections
+  character(len=1024) :: path      ! directory containing files to be read
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
 ! Variables for checkfiles
@@ -98,8 +98,8 @@ module A0_isotopia_mod
 !
   character(len=5)   :: nuclide   ! nuclide
   character(len=6)   :: targetnuclide ! target nuclide
-  character(len=132) :: decaypath ! directory with decay data
-  character(len=132) :: xspath    ! directory with cross section data
+  character(len=1024) :: decaypath ! directory with decay data
+  character(len=1024) :: xspath    ! directory with cross section data
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
 ! Variables for prodres
