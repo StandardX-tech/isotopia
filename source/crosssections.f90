@@ -55,6 +55,8 @@ subroutine crosssections(iz, ia, is)
   integer            :: nen            ! energy counter
   real(sgl)          :: E              ! incident energy
   real(sgl)          :: xs             ! help variable
+  real(sgl)          :: Eprev          ! previous tabulated energy
+  real(sgl)          :: xsprev         ! cross section at previous tabulated energy
   real(sgl)          :: Ea               ! help variable
   real(sgl)          :: Eb               ! help variable
   real(sgl)          :: xsa              ! help variable
@@ -201,6 +203,14 @@ subroutine crosssections(iz, ia, is)
         stop
       endif
       if (k0 <= 1 .or. (E >= Eback .and. E <= Ebeam .and. xs > 0.)) flagpositive = .true.
+!
+! A slab between two tabulated energies still sees the interpolated cross section between them
+!
+      if (iE > 0) then
+        if (Eprev < Ebeam .and. E > Eback .and. (xs > 0. .or. xsprev > 0.)) flagpositive = .true.
+      endif
+      Eprev = E
+      xsprev = xs
       iE = iE + 1
       if (iE > numen) then
         write(*, '(" ISOTOPIA-error: too many incident energies: increase numen in A0_isotopia_mod.f90")')

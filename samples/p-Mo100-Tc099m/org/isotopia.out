@@ -6,7 +6,7 @@
  Copyright (C) 2026  A.J. Koning
 
  User: Unknown User
- Date: 2026-11-11
+ Date: 2026-12-10
 
  ########## USER INPUT ##########
 
@@ -23,7 +23,7 @@
 
  Keyword           Value   Variable     Explanation
 
- user      Unknown User    user         user for this calculation
+ user      Arjan Koning    user         user for this calculation
  source    ISOTOPIA        source       source for this calculation
  format    YANDF-0.4       oformat      format for output
  crosspath /Users/louisbutt/isotopia.libs/   crosspath    directory containing cross sections 
@@ -115,9 +115,11 @@
  Zr  96     0.000000E+00   0.000000E+00   0.000000E+00   1.996258E+07   0.99819   1.790125E-19   0.000000E+00       stable                                infinite                       
  Zr  95     6.626944E-08   3.091904E-07   1.850677E-08   5.289301E-01   0.00000   4.768849E-27   1.252896E-07          0 y  64 d   0 h  46 m   0 s           1 y  84 d  21 h  39 m  24 s 
  Zr  93     9.842386E-10   4.592118E-09   4.598710E-12   6.855846E+04   0.00342   0.000000E+00   1.435619E-14    1529967 y 194 d   4 h  20 m  16 s         354 y 184 d  11 h  39 m  44 s 
+ Zr  92     0.000000E+00   0.000000E+00   0.000000E+00   9.481350E-04   0.00000   0.000000E+00   0.000000E+00       stable                                infinite                       
  Y   93     8.794188E-01   4.103065E+00   2.075514E+00   4.020219E+04   1.00000   7.319443E-22   1.891364E-05                                                                            
  Y   93 g   7.603672E-01   3.547611E+00   4.218789E-01   4.020205E+04   1.00000   6.397010E-22   1.891364E-05          0 y   0 d  10 h  10 m  48 s           0 y   6 d   0 h  41 m  17 s 
  Y   93 m   1.190617E-01   5.555011E-01   1.653635E+00   1.408512E-01   0.00009   9.224329E-23   8.453014E-01          0 y   0 d   0 h   0 m   0 s           0 y   0 d   0 h   0 m  24 s 
+ Y   92     1.377901E-08   6.428809E-08   1.732607E-08   2.533367E-04   0.00000   1.077408E-29   5.439008E-05          0 y   0 d   3 h  32 m  24 s           0 y   2 d   7 h  42 m  25 s 
 
 file: Ru101.act
 file: Ru100.act
@@ -150,8 +152,10 @@ file: Nb093.act
 file: Zr096.act
 file: Zr095.act
 file: Zr093.act
+file: Zr092.act
 file: Y093.act
 file: Y093g.act
 file: Y093m.act
+file: Y092.act
 
   End of ISOTOPIA calculation for p + Mo100
