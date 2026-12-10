@@ -202,8 +202,8 @@ subroutine crosssections(iz, ia, is)
       endif
       if (k0 <= 1 .or. (E >= Eback .and. E <= Ebeam .and. xs > 0.)) flagpositive = .true.
 !
-! A slab between two tabulated energies still sees the interpolated cross section between them (Ein(iE) is the
-! previous tabulated energy here)
+! [Eback, Ebeam] can lie between two tabulated energies, which the point test above misses, while the integration
+! interpolates across them. Ein(iE) is the previous tabulated point here, as iE is not yet incremented.
 !
       if (iE > 0) then
         if (Ein(iE) < Ebeam .and. E > Eback .and. (xs > 0. .or. xsrp(iE) > 0.)) flagpositive = .true.
