@@ -52,7 +52,7 @@ subroutine readinput
       if (i > numlines) then
         write(*, '(" ISOTOPIA-error: Number of input lines exceeds", i5)') numlines
         write(*, '(" numlines in A0_isotopia_mod.f90 should be increased")')
-        stop
+        error stop 1
       endif
     enddo
     nlines = i - 1
