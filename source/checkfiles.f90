@@ -47,7 +47,7 @@ subroutine checkfiles
   inquire (file = trim(pfile), exist = lexist)
   if ( .not. lexist) then
     write(*, '(" ISOTOPIA-error: Cross section file does not exist: " , a)') trim(pfile)
-    stop
+    error stop 1
   endif
 !
 ! ************************ Check decay files ***************************
@@ -58,7 +58,7 @@ subroutine checkfiles
   inquire (file = trim(decaypath) //decaystring, exist = lexist)
   if ( .not. lexist) then
     write(*, '(" ISOTOPIA-error: Decay data file does not exist: ", a)') trim(decaypath)//decaystring
-    stop
+    error stop 1
   endif
   return
 end subroutine checkfiles

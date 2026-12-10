@@ -52,7 +52,7 @@ subroutine checkvalue
 !
   if (ptype0 == ' ') then
     write(*, '(" ISOTOPIA-error: projectile must be given")')
-    stop
+    error stop 1
   endif
   do type = 0, 6
     if (ptype0 == parsym(type)) then
@@ -61,10 +61,10 @@ subroutine checkvalue
     endif
   enddo
   write(*, '(" ISOTOPIA-error: Wrong symbol for projectile: ", a1)') ptype0
-  stop
+  error stop 1
 100 if (Ztarget == 0 .and. Starget == '  ') then
     write(*, '(" ISOTOPIA-error: element must be given")')
-    stop
+    error stop 1
   endif
   if (Ztarget == 0) then
     do iz = 1, numZ
@@ -74,7 +74,7 @@ subroutine checkvalue
       endif
     enddo
     write(*, '(" ISOTOPIA-error: Wrong symbol for element: ", a2)') Starget
-    stop
+    error stop 1
   endif
 !
 ! A calculation for a natural element is specified by target mass 0
@@ -83,7 +83,7 @@ subroutine checkvalue
 !
 200 if (Atarget ==  -1) then
     write(*, '(" ISOTOPIA-error: target mass must be given")')
-    stop
+    error stop 1
   endif
   if (Atarget == 0) then
     flagnatural = .true.
@@ -92,16 +92,16 @@ subroutine checkvalue
   endif
   if (Atarget <= 5 .or. Atarget > numA) then
     write(*, '(" ISOTOPIA-error: 5 < Target mass <= ", i3)') numA
-    stop
+    error stop 1
   endif
   if (k0 /= 1) then
     if (Ebeam ==  -1.) then
       write(*, '(" ISOTOPIA-error: incident energy must be given")')
-      stop
+      error stop 1
     endif
     if (Ebeam <= 0. .or. Ebeam > 250.) then
       write(*, '(" ISOTOPIA-error: 0 < Ebeam < 250 MeV")')
-      stop
+      error stop 1
     endif
     if (k0 > 1) then
       if (Eback ==  -1.) then
@@ -109,12 +109,12 @@ subroutine checkvalue
       else
         if (Eback <= 0. .or. Eback > 250.) then
           write(*, '(" ISOTOPIA-error: 0 < Eback < 250 MeV")')
-          stop
+          error stop 1
         endif
       endif
       if (Eback >= Ebeam) then
         write(*, '(" ISOTOPIA-error: Ebeam must be larger than Eback")')
-        stop
+        error stop 1
       endif
     endif
   endif
@@ -122,78 +122,78 @@ subroutine checkvalue
   Adepth = min(Adepth, Atarget -1)
   if (Zdepth < 0 ) then
     write(*, '(" ISOTOPIA-error: Zdepth >= 0")')
-    stop
+    error stop 1
   endif
   if (Adepth < 0 ) then
     write(*, '(" ISOTOPIA-error:  Adepth >= 0")')
-    stop
+    error stop 1
   endif
   if (Ibeam_input <= 0. .or. Ibeam_input > 10000.) then
     write(*, '(" ISOTOPIA-error: 0 < = Ibeam < 10000 in selected currentunit")')
-    stop
+    error stop 1
   endif
   if (Area <= 0. .or. Area > 10000.) then
     write(*, '(" ISOTOPIA-error: 0 <  Area <= 10000 cm^2")')
-    stop
+    error stop 1
   endif
   if (thickness <= 0. .or. thickness > 10000.) then
     write(*, '(" ISOTOPIA-error: 0 <  thickness <= 10000 cm")')
-    stop
+    error stop 1
   endif
   do k = 1, 5
     if (Tirrad(k) < 0 .or. Tirrad(k) > 1000000) then
       write(*, '(" ISOTOPIA-error: 0 < = Tirrad <= 1.e6")')
-      stop
+      error stop 1
     endif
     if (Tcool(k) < 0 .or. Tcool(k) > 1000000) then
       write(*, '(" ISOTOPIA-error: 0 < = Tcool <= 1.e6")')
-      stop
+      error stop 1
     endif
   enddo
   do k = 1, 5
     if (unitTirrad(k) /= ' ' .and. unitTirrad(k) /= 'y' .and. unitTirrad(k) /= 'd' .and. unitTirrad(k) /= 'h' .and. &
       unitTirrad(k) /= 'm' .and. unitTirrad(k) /= 's') then
       write(*, '(" ISOTOPIA-error: wrong unit for Tirrad = ", i9)') Tirrad(k)
-      stop
+      error stop 1
     endif
     if (unitTcool(k) /= ' ' .and. unitTcool(k) /= 'y' .and. unitTcool(k) /= 'd' .and. unitTcool(k) /= 'h' .and. &
       unitTcool(k) /= 'm' .and. unitTcool(k) /= 's') then
       write(*, '(" ISOTOPIA-error: wrong unit for Tcool = ", i9)') Tcool(k)
-      stop
+      error stop 1
     endif
   enddo
   if (rho_target /=  - 1. .and. (rho_target <= 0. .or. rho_target > 100.)) then
     write(*, '(" ISOTOPIA-error: 0 < rhotarget <= 100.")')
-    stop
+    error stop 1
   endif
   if (targetmass_input /= -1. .and. (targetmass_input <=  0. .or. targetmass_input > 1.e9)) then
     write(*, '(" ISOTOPIA-error: 0 < targetmass <= 1.e9")')
-    stop
+    error stop 1
   endif
   if (fluxtotal <=  0. .or. fluxtotal > 1.e38) then
     write(*, '(" ISOTOPIA-error: 0 < fluxtotal <= 1.e38")')
-    stop
+    error stop 1
   endif
   if (fgamma <= 0. .or. fgamma > 1.) then
     write(*, '(" ISOTOPIA-error: 0 < fgamma <= 1.")')
-    stop
+    error stop 1
   endif
   if (yieldunit /= 'mug' .and. yieldunit /= 'mg' .and. yieldunit /= 'g' .and. yieldunit /= 'kg') then
     write(*, '(" ISOTOPIA-error: yieldunit must be equal to mug, mg, g or kg")')
-    stop
+    error stop 1
   endif
   if (radiounit /= 'bq' .and. radiounit /= 'kbq' .and. radiounit /= 'mbq' .and. radiounit /= 'gbq' .and. &
  &  radiounit /= 'ci' .and. radiounit /= 'kci' .and. radiounit /= 'mci') then
     write(*, '(" ISOTOPIA-error: radiounit must be equal to bq, kbq, mbq, gbq, ci, kci or mci")')
-    stop
+    error stop 1
   endif
   if (timeunit /= 's' .and. timeunit /= 'h' .and. timeunit /= 'd') then
     write(*, '(" ISOTOPIA-error: timeunit must be equal to s, h or d")')
-    stop
+    error stop 1
   endif
   if (currentunit /= 'mua' .and. currentunit /= 'ma' .and. currentunit /= 'a') then
     write(*, '(" ISOTOPIA-error: currentunit must be equal to mua, ma or a")')
-    stop
+    error stop 1
   endif
   return
 end subroutine checkvalue

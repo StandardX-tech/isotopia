@@ -100,7 +100,7 @@ subroutine crosssections(iz, ia, is)
       inquire (file = trim(pfile), exist = lexist)
         if (.not. lexist) then
         write(*, '(" ISOTOPIA-error: Cross section file does not exist: " , a)') trim(pfile)
-        stop
+        error stop 1
       endif
       open (unit = 1, status = 'unknown', file = trim(pfile))
       iE = 0
@@ -112,7 +112,7 @@ subroutine crosssections(iz, ia, is)
         iE = iE + 1
         if (iE > numen) then
           write(*, '(" ISOTOPIA-error: too many incident energies: increase numen in A0_isotopia_mod.f90")')
-          stop
+          error stop 1
         endif
         Ein(iE) = E
         xsrp(iE) = xs
@@ -198,18 +198,18 @@ subroutine crosssections(iz, ia, is)
       if (istat > 0) then
         write(*, '(" ISOTOPIA-error: Problem in cross section file ", a, " around E = ", es12.5, " xs = ", es12.5)') &
  &        trim(csfile), E, xs
-        stop
+        error stop 1
       endif
       if (k0 <= 1 .or. (E >= Eback .and. E <= Ebeam .and. xs > 0.)) flagpositive = .true.
       iE = iE + 1
       if (iE > numen) then
         write(*, '(" ISOTOPIA-error: too many incident energies: increase numen in A0_isotopia_mod.f90")')
-        stop
+        error stop 1
       endif
       if (iE > 1) then
         if (E < Ein(iE - 1)) then
           write(*, '(" ISOTOPIA-error: incident energies in cross section file not in increasing order at E = ", es12.5)') E
-          stop
+          error stop 1
         endif
       endif
       Ein(iE) = E

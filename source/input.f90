@@ -279,7 +279,7 @@ Loop1:  do i = 1, nlines
       if (istat /= 0) call read_error(line, istat)
       if (iz < 0 .or. iz > numZ .or. ia < 0 .or. ia > numA) then
         write(*, '(" ISOTOPIA-error: Z, A index out of range ", a)') trim(inline(i))
-        stop
+        error stop 1
       endif
 !
 ! The state (-1=total, 0=ground state, 1=isomer, ...) is optional and defaults to the total.

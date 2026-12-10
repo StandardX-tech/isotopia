@@ -58,7 +58,7 @@ subroutine abundance
           read(inline(i)(i2:132), * , iostat = istat) abfile
           if (istat > 0) then
             write(*,'(" ISOTOPIA-error: No natural isotopes for this element, the mass keyword must be different from 0")')
-            stop
+            error stop 1
           endif
           goto 100
         endif
@@ -77,7 +77,7 @@ subroutine abundance
 100 inquire (file = abfile, exist = lexist)
   if ( .not. lexist) then
     write(*, '(" ISOTOPIA-error: No natural isotopes for this element, the mass keyword must be different from 0")')
-    stop
+    error stop 1
   endif
   open (unit = 2, status = 'old', file = abfile)
   i = 1
@@ -85,7 +85,7 @@ subroutine abundance
     read(2, '(4x, i4, f11.6)', iostat = istat) ia, ab
     if (istat > 0) then
       write(*, '(" ISOTOPIA-error: Format error in abundance file ", a)') trim(abfile)
-      stop
+      error stop 1
     endif
     if (istat == -1) exit
     if (ia == 0) cycle
@@ -95,7 +95,7 @@ subroutine abundance
     if (i > numiso) then
       write(*, '(" ISOTOPIA-error: Too many isotopes in abundance file", a, " Increase numiso in A0_isotopia_mod.f90")') &
  &      trim(abfile)
-      stop
+      error stop 1
     endif
   enddo
   close (unit = 2)
