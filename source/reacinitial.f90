@@ -77,8 +77,8 @@ subroutine reacinitial
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
 !
-! A decimal input such as 0.7 d can land just below a whole second:
-! the margin stops int() printing 59 s for 0 s.
+! A decimal input such as 0.7 d can come out just below its whole number of seconds,
+! which int() would print as 16 h 47 m 59 s; the 1.d-6 s margin prevents that.
 !
   TT = Tir + 1.d-6
   Tirrad(1) = int(TT / yearsec)
@@ -110,8 +110,8 @@ subroutine reacinitial
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
 !
-! A decimal input such as 0.7 d can land just below a whole second:
-! the margin stops int() printing 59 s for 0 s.
+! A decimal input such as 0.7 d can come out just below its whole number of seconds,
+! which int() would print as 16 h 47 m 59 s; the 1.d-6 s margin prevents that.
 !
   TT = Tco + 1.d-6
   Tcool(1) = int(TT / yearsec)
