@@ -24,7 +24,7 @@ subroutine runtable
 ! target_remaining row: kind is part of what identifies a row.
 ! For a natural or enriched target, each target isotope's calculation appends its rows weighted by its abundance,
 ! so summing a nuclide's rows over target_A gives the merged result that natural.f90 writes.
-! The atoms and activities are held in single precision: 9 significant digits reproduce them exactly.
+! The times, atoms and activities are held in single precision: 9 significant digits reproduce them exactly.
 !
 ! *** Use data from other modules
   use A0_isotopia_mod
@@ -32,14 +32,12 @@ subroutine runtable
 ! *** Declaration of local data
 !
   implicit none
-  character(len=1), parameter :: statechar(-1:2) = (/ ' ', 'g', 'm', 'n' /) ! state per isomer counter (blank: not split)
   character(len=16) :: rowkind ! target_remaining or produced
   integer           :: ia    ! mass number of nuclide
   integer           :: is    ! isotope counter: -1=total, 0=ground state 1=isomer
   integer           :: it    ! counter for time points
   integer           :: iz    ! charge number of nuclide
   real(sgl)         :: abundance ! abundance of the target isotope (1 for a single-isotope target)
-  real(dbl)         :: time      ! time since the start of irradiation [s]
 !
 ! ******************** Open the file ***********************************
 !
@@ -67,18 +65,8 @@ subroutine runtable
           rowkind = 'produced'
         endif
         do it = 1, Nout
-!
-! The times are computed from the whole-second input times rather than taken from the single-precision Tgrid,
-! so the end of irradiation is written as exactly the irradiation time (for times below 2^24 s, about 194 days,
-! which single precision holds exactly).
-!
-          if (it <= Ntime) then
-            time = dble(Tir) * it / Ntime
-          else
-            time = dble(Tir) + dble(Tco) * (it - Ntime) / (numtime - Ntime)
-          endif
-          write(1, '(i0, 2(",", i0), 2(",", a), 3(",", a))') Atarget, iz, ia, trim(statechar(is)), trim(rowkind), &
- &          trim(num(time)), trim(num(dble(abundance * Niso(iz, ia, is, it)))), &
+          write(1, '(i0, 2(",", i0), 2(",", a), 3(",", a))') Atarget, iz, ia, trim(isochar(is)), trim(rowkind), &
+ &          trim(num(dble(Tgrid(it)))), trim(num(dble(abundance * Niso(iz, ia, is, it)))), &
  &          trim(num(dble(abundance * activity(iz, ia, is, it))))
         enddo
       enddo
