@@ -18,8 +18,8 @@ subroutine runtable
 !
 ! A nuclide with isomeric states has a row per state and none for their sum. A nuclide whose states are not split
 ! has a single row with an empty state: the target's own remaining atoms (even when the target nuclide's states
-! have rows of their own), and any nuclide of which the beam makes no
-! isomeric state (Nisomer is set from the residual cross sections). Such a nuclide is solved with its ground state's
+! have rows of their own), and any nuclide of which the beam makes no isomeric state (Nisomer is set from the
+! residual cross sections). Such a nuclide is solved with its ground state's
 ! decay constant, and decay into its isomers is counted with it: Tc-99 fed by Mo-99 decay includes the atoms that
 ! go through Tc-99m. Whether the states are split is decided per target isotope (Nisomer is reset by reactionrates),
 ! so for a natural target a nuclide can have state rows from one target isotope and an empty-state row from another.
