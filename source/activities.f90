@@ -117,18 +117,35 @@ subroutine activities
             specactivitynat(iz, ia, is, it) = specactivitynat(iz, ia, is, it) + abun(iso) * specactivity(iz, ia, is, it)
             yieldnat(iz, ia, is, it) = yieldnat(iz, ia, is, it) + abun(iso) * yield(iz, ia, is, it)
             Nisonat(iz, ia, is, it) = Nisonat(iz, ia, is, it) + abun(iso) * Niso(iz, ia, is, it)
+!
+! A nuclide with isomeric states is counted once, through its states, as for Nisotot in equations.f90.
+!
+            if (is == -1 .and. Nisomer(iz, ia) >= 0 .and. .not. (iz == Ztarget .and. ia == Atarget)) cycle
             Nisototnat(iz, it) = Nisototnat(iz, it) + abun(iso) * Niso(iz, ia, is, it)
           enddo
           reaction_ratenat(iz, ia, is) = reaction_ratenat(iz, ia, is) + abun(iso) * reaction_rate(iz, ia, is)
-          if (iso == isonum) then
-            do it = 1, numtime
-              if (Nisototnat(iz, it) /= 0.) Nisorelnat(iz, ia, is, it) = Nisonat(iz, ia, is, it) / Nisototnat(iz, it)
-              Nelrel(iz, it) = Nisototnat(iz, it) / N_0_nat
-            enddo
-          endif
         enddo
       enddo
     enddo
+!
+! Once, after the last target isotope: the fractions need Nisototnat summed over every nuclide and target isotope.
+!
+    if (iso == isonum) then
+      do iz = Zcomp + 1, Zcomp + 1 - Zdepth, -1
+        do it = 1, numtime
+          Nelrel(iz, it) = Nisototnat(iz, it) / N_0_nat
+          if (Nisototnat(iz, it) == 0.) cycle
+          do ia = Acomp, Acomp - Adepth, -1
+!
+! Every isomer slot: an earlier target isotope may have produced more states than Nisomer now holds.
+!
+            do is = -1, numisom
+              Nisorelnat(iz, ia, is, it) = Nisonat(iz, ia, is, it) / Nisototnat(iz, it)
+            enddo
+          enddo
+        enddo
+      enddo
+    endif
   endif
   return
 end subroutine activities
