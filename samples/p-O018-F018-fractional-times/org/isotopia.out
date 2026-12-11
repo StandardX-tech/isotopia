@@ -18,7 +18,7 @@
  ebeam 16.
  eback 3.
  tirrad 1.5 h
- tcool 0.7 d
+ tcool 2.5 h
 
  USER INPUT FILE + DEFAULTS
 
@@ -52,7 +52,7 @@
  #
  Tirrad       1.50000000E+00     Tirrad       h irradiation time
  Area                1.000 Area         target area in cm^2
- Tcool        7.00000000E-01     Tcool        d cooling time
+ Tcool        2.50000000E+00     Tcool        h cooling time
  selfshield            y flagselfshield flag for self-shielding 
  #
  # Cross section and decay data
@@ -65,7 +65,7 @@
  Summary of isotope production for p + O18
 
  Maximal irradiation time [s]:    5.400000E+03 (     0 years   0 days  1 hours 30 minutes  0 seconds)
- Cooling time [s]:    6.048000E+04 (     0 years   0 days 16 hours 48 minutes  0 seconds)
+ Cooling time [s]:    9.000000E+03 (     0 years   0 days  2 hours 30 minutes  0 seconds)
  E-beam [MeV]:   1.600000E+01
  E-back [MeV]:   3.000000E+00
  Beam current [mA]:        1.000
