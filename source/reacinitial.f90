@@ -76,15 +76,19 @@ subroutine reacinitial
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
-  TT = Tir
+!
+! A decimal input such as 0.7 d can land just below a whole second:
+! the margin stops int() printing 59 s for 0 s.
+!
+  TT = Tir + 1.d-6
   Tirrad(1) = int(TT / yearsec)
-  TT = TT - dble(Tirrad(1)) * yearsec
+  TT = TT - Tirrad(1) * yearsec
   Tirrad(2) = int(TT / daysec)
-  TT = TT - dble(Tirrad(2)) * daysec
+  TT = TT - Tirrad(2) * daysec
   Tirrad(3) = int(TT / hoursec)
-  TT = TT - dble(Tirrad(3)) * hoursec
+  TT = TT - Tirrad(3) * hoursec
   Tirrad(4) = int(TT / minutesec)
-  TT = TT - dble(Tirrad(4)) * minutesec
+  TT = TT - Tirrad(4) * minutesec
   Tirrad(5) = int(TT)
 !
 ! Determine cool time in seconds
@@ -105,15 +109,19 @@ subroutine reacinitial
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
-  TT = Tco
+!
+! A decimal input such as 0.7 d can land just below a whole second:
+! the margin stops int() printing 59 s for 0 s.
+!
+  TT = Tco + 1.d-6
   Tcool(1) = int(TT / yearsec)
-  TT = TT - dble(Tcool(1)) * yearsec
+  TT = TT - Tcool(1) * yearsec
   Tcool(2) = int(TT / daysec)
-  TT = TT - dble(Tcool(2)) * daysec
+  TT = TT - Tcool(2) * daysec
   Tcool(3) = int(TT / hoursec)
-  TT = TT - dble(Tcool(3)) * hoursec
+  TT = TT - Tcool(3) * hoursec
   Tcool(4) = int(TT / minutesec)
-  TT = TT - dble(Tcool(4)) * minutesec
+  TT = TT - Tcool(4) * minutesec
   Tcool(5) = int(TT)
 !
 ! ******************* Initial compound nucleus *************************
