@@ -17,11 +17,14 @@ subroutine runtable
 !   activity_Bq  activity [Bq]
 !
 ! A nuclide with isomeric states has a row per state and none for their sum. A nuclide whose states are not split
-! (no isomers in the data, or the target's own remaining atoms) has a single row with an empty state. Whether the
-! states are split is decided per target isotope (Nisomer is reset by reactionrates), so for a natural target a
-! nuclide can have state rows from one target isotope and an empty-state row from another.
-! States of the target nuclide made by the beam or by decay are produced rows of their own, apart from the
-! target_remaining row: kind is part of what identifies a row.
+! has a single row with an empty state: the target's own remaining atoms, and any nuclide of which the beam makes no
+! isomeric state (Nisomer is set from the residual cross sections). Such a nuclide is solved with its ground state's
+! decay constant, and decay into its isomers is counted with it: Tc-99 fed by Mo-99 decay includes the atoms that
+! go through Tc-99m. Whether the states are split is decided per target isotope (Nisomer is reset by reactionrates),
+! so for a natural target a nuclide can have state rows from one target isotope and an empty-state row from another.
+! States of the target nuclide made by the beam or by decay are produced rows, beside the target_remaining row:
+! kind is part of what identifies a row. The rows can overlap: the target's depletion leaves out reactions that end
+! in the target nuclide, so atoms the beam puts into its states are still counted in target_remaining as well.
 ! For a natural or enriched target, each target isotope's calculation appends its rows weighted by its abundance,
 ! so summing a nuclide's rows over target_A gives the merged result that natural.f90 writes.
 ! The times, atoms and activities are held in single precision: 9 significant digits reproduce them exactly.
