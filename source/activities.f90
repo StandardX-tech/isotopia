@@ -41,8 +41,8 @@ subroutine activities
   integer   :: is      ! isotope counter: -1=total, 0=ground state 1=isomer
   integer   :: it      ! counter for tritons
   integer   :: iz      ! charge number of residual nucleus
-  real(sgl) :: acmax   ! maximum activity
-  real(sgl) :: activity_factor
+  real(dbl) :: acmax   ! maximum activity
+  real(dbl) :: activity_factor
 !
 ! Calculate activities from decay constants and number of nuclides
 !

@@ -79,13 +79,13 @@ subroutine prodout
   integer           :: indent
   integer           :: id2
   integer           :: id4
-  real(sgl)         :: Th          ! time in hours
-  real(sgl)         :: act_out          ! help variable
-  real(sgl)         :: specact_out          ! help variable
-  real(sgl)         :: yield_out          ! help variable
-  real(sgl)         :: Niso_out          ! help variable
-  real(sgl)         :: Nisorel_out          ! help variable
-  real(sgl)         :: yfac
+  real(dbl)         :: Th          ! time in hours
+  real(dbl)         :: act_out          ! help variable
+  real(dbl)         :: specact_out          ! help variable
+  real(dbl)         :: yield_out          ! help variable
+  real(dbl)         :: Niso_out          ! help variable
+  real(dbl)         :: Nisorel_out          ! help variable
+  real(dbl)         :: yfac
 !
 ! ************************* Main output ********************************
 !
@@ -218,7 +218,7 @@ subroutine prodout
           call write_real(id4,string,Ibeam_input)
         endif
         string='Number of target atoms'
-        call write_real(id4,string,N_0)
+        call write_double(id4,string,N_0)
         string='Reaction constant [s^-1]'
         call write_real(id4,string,reaction_rate(iz, ia, is))
         string='Decay constant [s^-1]'
@@ -230,11 +230,11 @@ subroutine prodout
           call write_real(id4,string,selfshield_av)
         endif
         string='Initial production rate ['//trim(yieldstring)//']'
-        call write_real(id4,string,yield(iz, ia, is, 1) * yfac)
+        call write_double(id4,string,yield(iz, ia, is, 1) * yfac)
         string='Total activity at EOI ['//trim(rstr)//']'
-        call write_real(id4,string,activity(iz, ia, is, Ntime) * rfac)
+        call write_double(id4,string,activity(iz, ia, is, Ntime) * rfac)
         string='Specific activity at EOI ['//trim(rstr)//'/'//trim(ystr)//']'
-        call write_real(id4,string,specactivity(iz, ia, is, Ntime) * rfac / mfac)
+        call write_double(id4,string,specactivity(iz, ia, is, Ntime) * rfac / mfac)
         string=''
         write(string, '(es15.6," (",i6, " years ", i3, " days", i3, " hours", i3, " minutes", i3, " seconds)")') &
  &        Tir, (Tirrad(k), k = 1, 5)
@@ -271,7 +271,7 @@ subroutine prodout
         un(7) = 'h'
         Ncol=7
         call write_quantity(id2,quantity)
-        call write_datablock(id2,Ncol,Nout,col,un)
+        call write_datablock(id2,Ncol,Nout,col,un,25)
         do it = 1, Nout
           act_out = activity(iz, ia, is, it) * rfac
           specact_out = specactivity(iz, ia, is, it) * rfac / mfac
@@ -279,7 +279,7 @@ subroutine prodout
           Niso_out = Niso(iz, ia, is, it)
           Nisorel_out = Nisorel(iz, ia, is, it)
           Th = Tgrid(it)/hoursec
-          write(1, '(7es15.6)') Tgrid(it), act_out, specact_out, yield_out, Niso_out, Nisorel_out, Th
+          write(1, '(7es25.16e3)') Tgrid(it), act_out, specact_out, yield_out, Niso_out, Nisorel_out, Th
         enddo
         close (unit = 1)
       enddo

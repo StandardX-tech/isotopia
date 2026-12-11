@@ -147,12 +147,12 @@ subroutine crosssections(iz, ia, is)
         call write_reaction(indent,reaction,0.d0,0.d0,3,3)
         call write_quantity(indent,quantity)
         if (type == 1) then
-          call write_datablock(indent,Ncol,Nennon,col,un)
+          call write_datablock(indent,Ncol,Nennon,col,un,15)
           do i = 1, Nennon
             write(1, '(2es15.6)') Enon(i), xsnon(i)
           enddo
         else
-          call write_datablock(indent,Ncol,Nentot,col,un)
+          call write_datablock(indent,Ncol,Nentot,col,un,15)
           do i = 1, Nentot
             write(1, '(2es15.6)') Etot(i), xstot(i)
           enddo
@@ -258,7 +258,7 @@ subroutine crosssections(iz, ia, is)
         call write_target(indent)
         call write_reaction(indent,reaction,0.d0,0.d0,3,3)
         call write_quantity(indent,quantity)
-        call write_datablock(indent,Ncol,Nennon,col,un)
+        call write_datablock(indent,Ncol,Nennon,col,un,15)
         do i = 1, Nennon
           write(1, '(2es15.6)') Enon(i), xsnon(i)
         enddo

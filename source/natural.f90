@@ -72,13 +72,13 @@ subroutine natural
   integer           :: indent
   integer           :: id2
   integer           :: id4
-  real(sgl)         :: Th                                !
-  real(sgl)         :: act_out          ! help variable
-  real(sgl)         :: specact_out          ! help variable
-  real(sgl)         :: yield_out          ! help variable
-  real(sgl)         :: Niso_out          ! help variable
-  real(sgl)         :: Nisorel_out          ! help variable
-  real(sgl) :: yfac    ! conversion factor for yields
+  real(dbl)         :: Th                                !
+  real(dbl)         :: act_out          ! help variable
+  real(dbl)         :: specact_out          ! help variable
+  real(dbl)         :: yield_out          ! help variable
+  real(dbl)         :: Niso_out          ! help variable
+  real(dbl)         :: Nisorel_out          ! help variable
+  real(dbl) :: yfac    ! conversion factor for yields
 !
 ! **************** Create runs and directories per isotope *************
 !
@@ -155,17 +155,17 @@ subroutine natural
             call write_real(id4,string,Ibeam_input)
           endif
           string='Number of target atoms'
-          call write_real(id4,string,N_0_nat)
+          call write_double(id4,string,N_0_nat)
           string='Reaction constant [s^-1]'
           call write_real(id4,string,reaction_ratenat(iz, ia, is))
           string='Decay constant [s^-1]'
           call write_real(id4,string,lambda(iz, ia, is))
           string='Initial production rate ['//trim(yieldstring)//']'
-          call write_real(id4,string,yieldnat(iz, ia, is, 1) * yfac)
+          call write_double(id4,string,yieldnat(iz, ia, is, 1) * yfac)
           string='Total activity at EOI ['//trim(rstr)//']'
-          call write_real(id4,string,activitynat(iz, ia, is, Ntime) * rfac)
+          call write_double(id4,string,activitynat(iz, ia, is, Ntime) * rfac)
           string='Specific activity at EOI ['//trim(rstr)//'/'//trim(ystr)//']'
-          call write_real(id4,string,specactivitynat(iz, ia, is, Ntime) * rfac / mfac) 
+          call write_double(id4,string,specactivitynat(iz, ia, is, Ntime) * rfac / mfac) 
           string=''
           write(string, '(es15.6," (",i6, " years ", i3, " days", i3, " hours", i3, " minutes", i3, " seconds)")') &
  &          Tir, (Tirrad(k), k = 1, 5)
@@ -202,7 +202,7 @@ subroutine natural
           un(7)='h'
           Ncol=7
           call write_quantity(id2,quantity)
-          call write_datablock(id2,Ncol,Nout,col,un)
+          call write_datablock(id2,Ncol,Nout,col,un,25)
           do it = 1, Nout
             Th = Tgrid(it)/hoursec
             act_out = activitynat(iz, ia, is, it) * rfac
@@ -210,7 +210,7 @@ subroutine natural
             yield_out = yieldnat(iz, ia, is, it) * yfac
             Niso_out = Nisonat(iz, ia, is, it)
             Nisorel_out = Nisorelnat(iz, ia, is, it)
-            write(1, '(7es15.6)') Tgrid(it), act_out, specact_out, yield_out, Niso_out, Nisorel_out, Th
+            write(1, '(7es25.16e3)') Tgrid(it), act_out, specact_out, yield_out, Niso_out, Nisorel_out, Th
           enddo
           close (unit = 1)
         endif

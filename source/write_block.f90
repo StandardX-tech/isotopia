@@ -235,7 +235,7 @@
   return
   end
 !Copyright (C)  2025 A.J. Koning
-  subroutine write_datablock(indent,Nc,Ne,col,un)
+  subroutine write_datablock(indent,Nc,Ne,col,un,width)
 !
 ! +---------------------------------------------------------------------
 ! | Author: Arjan Koning
@@ -257,7 +257,7 @@
   integer            width
   character(len=*)   col(Nc)
   character(len=*)   un(Nc)
-  character(len=15)  word
+  character(len=40)  word
   character(len=3000) obs
   character(len=3000) units
 !
@@ -267,7 +267,6 @@
   id2 = indent + 2
   call write_integer(id2,'columns',Nc)
   call write_integer(id2,'entries',Ne)
-  width=15
   obs="##"
   k=2
   do i=1,Nc
@@ -275,7 +274,7 @@
     L=len_trim(col(i))
     ibeg=max(width/2-L/2,0)
     word(ibeg+1:ibeg+L)=col(i)(1:L)
-    obs=obs(1:k)//word
+    obs=obs(1:k)//word(1:width)
     k=k+width
   enddo
   write(1, '(a)') trim(obs)
@@ -288,7 +287,7 @@
     word(ibeg+1:ibeg+L)=un(i)(1:L)
     word(ibeg:ibeg)='['
     word(ibeg+L+1:ibeg+L+1)=']'
-    units=units(1:k)//word
+    units=units(1:k)//word(1:width)
     k=k+width
   enddo
   write(1, '(a)') trim(units)

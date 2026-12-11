@@ -151,13 +151,13 @@ module A0_isotopia_mod
   integer, dimension(-1:numZ, 0:numA, -1:numisom, 5) :: Td        ! half life per time unit
   integer                                            :: Zcomp     ! compound nucleus Z
   integer                                            :: Acomp     ! compound nucleus A
-  real(sgl)                                          :: daysec    ! number of seconds in a day
-  real(sgl)                                          :: hoursec   ! number of seconds in an hour
+  real(dbl)                                          :: daysec    ! number of seconds in a day
+  real(dbl)                                          :: hoursec   ! number of seconds in an hour
   real(sgl), dimension(-1:numZ, 0:numA, -1:numisom, numdk) :: dkbr ! branching ratio per decay mode
   real(sgl), dimension(-1:numZ, 0:numA, -1:numisom)  :: lambda    ! decay rate per isotope
-  real(sgl)                                          :: minutesec ! number of seconds in a minute
+  real(dbl)                                          :: minutesec ! number of seconds in a minute
   real(sgl), dimension(-1:numZ, 0:numA, -1:numisom)  :: Thalf     ! half life of nuclide in sec.
-  real(sgl)                                          :: yearsec   ! number of seconds in a year
+  real(dbl)                                          :: yearsec   ! number of seconds in a year
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
 ! Variables for isotope production
@@ -180,25 +180,25 @@ module A0_isotopia_mod
   integer                                                  :: Nout         ! number of time points written to output
   integer, dimension(0:numZ,0:numA,-1:numisom)             :: Tmaxactivity ! time of maximum activity of produced isoto
   integer, dimension(0:numZ,0:numA,-1:numisom,5)           :: Tp           ! irradiation time with maximal yield per time unit
-  real(sgl)                                                :: N_0          ! number of original target atoms
-  real(sgl)                                                :: N_0_nat      ! number of original target atoms
-  real(sgl), dimension(0:numtime)                          :: Tgrid        ! time
-  real(sgl)                                                :: Tir          ! irradiation time per unit
-  real(sgl)                                                :: Tco          ! cooling time per unit
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Niso         ! number of isotopes produced after irradiation
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: activity     ! activity of produced isotope in MBq
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisonat      ! number of isotopes produced after irradiation
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: activitynat  ! activity of produced isotope in MBq
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: specactivitynat  ! activity of produced isotope in MBq
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: yield        ! yield of produced isotope in MBq/(mA.h)
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: yieldnat     ! yield of produced isotope in MBq/(mA.h)
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisorel      ! fraction of number of produced isotopes per ele
-  real(sgl), dimension(0:numZ, 0:numtime)                  :: Nisotot      ! number of elemental isotopes produced after irr
-  real(sgl), dimension(0:numZ, 0:numtime)                  :: Nelrel       ! relative amount of produced element
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisorelnat   ! fraction of number of produced isotopes per ele
-  real(sgl), dimension(0:numZ, 0:numtime)                  :: Nisototnat   ! number of elemental isotopes produced after irr
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom)           :: Tmax         ! irradiation time with maximal yield
-  real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: specactivity ! specific activity of produced isotope
+  real(dbl)                                                :: N_0          ! number of original target atoms
+  real(dbl)                                                :: N_0_nat      ! number of original target atoms
+  real(dbl), dimension(0:numtime)                          :: Tgrid        ! time
+  real(dbl)                                                :: Tir          ! irradiation time per unit
+  real(dbl)                                                :: Tco          ! cooling time per unit
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Niso         ! number of isotopes produced after irradiation
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: activity     ! activity of produced isotope in MBq
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisonat      ! number of isotopes produced after irradiation
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: activitynat  ! activity of produced isotope in MBq
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: specactivitynat  ! activity of produced isotope in MBq
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: yield        ! yield of produced isotope in MBq/(mA.h)
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: yieldnat     ! yield of produced isotope in MBq/(mA.h)
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisorel      ! fraction of number of produced isotopes per ele
+  real(dbl), dimension(0:numZ, 0:numtime)                  :: Nisotot      ! number of elemental isotopes produced after irr
+  real(dbl), dimension(0:numZ, 0:numtime)                  :: Nelrel       ! relative amount of produced element
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisorelnat   ! fraction of number of produced isotopes per ele
+  real(dbl), dimension(0:numZ, 0:numtime)                  :: Nisototnat   ! number of elemental isotopes produced after irr
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom)           :: Tmax         ! irradiation time with maximal yield
+  real(dbl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: specactivity ! specific activity of produced isotope
   real(sgl), dimension(-1:numZ, -1:numA, -1:numisom)       :: reaction_ratenat ! reaction rate
 !
 !-----------------------------------------------------------------------------------------------------------------------------------
@@ -209,9 +209,9 @@ module A0_isotopia_mod
   character(len=3)               :: ystr       ! string
   character(len=3)               :: tstr       ! string
   character(len=3)               :: cstr       ! string
-  real(sgl) :: rfac    ! conversion factor for radioactivity
-  real(sgl) :: mfac    ! conversion factor for mass
-  real(sgl) :: tfac    ! conversion factor for time
-  real(sgl) :: cfac    ! conversion factor for current
+  real(dbl) :: rfac    ! conversion factor for radioactivity
+  real(dbl) :: mfac    ! conversion factor for mass
+  real(dbl) :: tfac    ! conversion factor for time
+  real(dbl) :: cfac    ! conversion factor for current
 end module A0_isotopia_mod
 ! Copyright A.J. Koning 2026

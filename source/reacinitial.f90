@@ -36,7 +36,7 @@ subroutine reacinitial
   implicit none
   integer   :: k                         ! designator for particle
   real(sgl) :: rhotable(numZ)            ! target material density
-  real(sgl) :: TT                        ! help variable
+  real(dbl) :: TT                        ! help variable
 !
 ! Default material densities
 !

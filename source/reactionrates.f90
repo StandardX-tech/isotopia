@@ -318,7 +318,7 @@ subroutine reactionrates
     un(2) = 'MeV/cm' 
     Ncol=2
     call write_quantity(id2,quantity)
-    call write_datablock(id2,Ncol,NintE,col,un)
+    call write_datablock(id2,Ncol,NintE,col,un,15)
     do nE = 1, NintE
       write(1, '(2es15.6)') Eint(nE), 1./phi(nE)
     enddo
