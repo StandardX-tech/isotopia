@@ -36,7 +36,7 @@ subroutine reacinitial
   implicit none
   integer   :: k                         ! designator for particle
   real(sgl) :: rhotable(numZ)            ! target material density
-  real(dbl) :: TT                        ! help variable
+  real(sgl) :: TT                        ! help variable
 !
 ! Default material densities
 !
@@ -76,11 +76,7 @@ subroutine reacinitial
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
-!
-! A decimal input such as 0.7 d can come out just below its whole number of seconds,
-! which int() would print as 16 h 47 m 59 s; the 1.d-6 s margin prevents that.
-!
-  TT = Tir + 1.d-6
+  TT = Tir
   Tirrad(1) = int(TT / yearsec)
   TT = TT - Tirrad(1) * yearsec
   Tirrad(2) = int(TT / daysec)
@@ -109,11 +105,7 @@ subroutine reacinitial
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)
 !
-!
-! A decimal input such as 0.7 d can come out just below its whole number of seconds,
-! which int() would print as 16 h 47 m 59 s; the 1.d-6 s margin prevents that.
-!
-  TT = Tco + 1.d-6
+  TT = Tco
   Tcool(1) = int(TT / yearsec)
   TT = TT - Tcool(1) * yearsec
   Tcool(2) = int(TT / daysec)
