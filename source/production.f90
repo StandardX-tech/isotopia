@@ -14,11 +14,13 @@ subroutine production
 ! equation: subroutine for production and depletion equations
 ! activities: subroutine to calculate activities
 ! prodout  : subroutine for output
+! runtable : subroutine for the run table
 !
   call reactionrates
   call equations
   call activities
   call prodout
+  call runtable
   return
 end subroutine production
 ! Copyright A.J. Koning 2026
