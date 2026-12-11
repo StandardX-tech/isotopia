@@ -136,7 +136,10 @@ subroutine activities
           Nelrel(iz, it) = Nisototnat(iz, it) / N_0_nat
           if (Nisototnat(iz, it) == 0.) cycle
           do ia = Acomp, Acomp - Adepth, -1
-            do is = -1, Nisomer(iz, ia)
+!
+! Every isomer slot, because an earlier target isotope may have produced states the last one's tables lack.
+!
+            do is = -1, numisom
               Nisorelnat(iz, ia, is, it) = Nisonat(iz, ia, is, it) / Nisototnat(iz, it)
             enddo
           enddo
