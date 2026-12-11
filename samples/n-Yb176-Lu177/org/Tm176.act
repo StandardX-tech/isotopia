@@ -15,14 +15,14 @@
 #     A: 176
 #     nuclide: Tm176
 #   parameters: 
-#     Number of target atoms:  1.180476E+21
+#     Number of target atoms:  1.180476E+021
 #     Reaction constant [s^-1]:  8.394165E-18
 #     Decay constant [s^-1]:  6.244569E-03
 #     Spectrum averaged cross section [mb]:  8.394165E-05
 #     Average self-shielding factor:  9.934000E-01
-#     Initial production rate [Bq/(g.h)]:  5.983632E+04
-#     Total activity at EOI [Bq]:  9.908237E+03
-#     Specific activity at EOI [Bq/g]:  2.871953E+04
+#     Initial production rate [Bq/(g.h)]:  5.983632E+004
+#     Total activity at EOI [Bq]:  9.908237E+003
+#     Specific activity at EOI [Bq/g]:  2.871953E+004
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    1.110000E+02 (     0 years   0 days  0 hours  1 minutes 51 seconds)

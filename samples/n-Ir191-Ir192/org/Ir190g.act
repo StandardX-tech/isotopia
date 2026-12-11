@@ -15,14 +15,14 @@
 #     A: 190
 #     nuclide: Ir190g
 #   parameters: 
-#     Number of target atoms:  3.531308E+21
+#     Number of target atoms:  3.531308E+021
 #     Reaction constant [s^-1]:  1.291799E-13
 #     Decay constant [s^-1]:  6.685447E-07
 #     Spectrum averaged cross section [mb]:  1.291799E+00
 #     Average self-shielding factor:  8.524144E-01
-#     Initial production rate [Bq/(g.h)]:  9.998269E+05
-#     Total activity at EOI [Bq]:  2.926158E+07
-#     Specific activity at EOI [Bq/g]:  2.612641E+07
+#     Initial production rate [Bq/(g.h)]:  9.998269E+005
+#     Total activity at EOI [Bq]:  2.926158E+007
+#     Specific activity at EOI [Bq/g]:  2.612641E+007
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    1.036800E+06 (     0 years  12 days  0 hours  0 minutes  0 seconds)

@@ -15,14 +15,14 @@
 #     A: 177
 #     nuclide: Yb177m
 #   parameters: 
-#     Number of target atoms:  1.180476E+21
+#     Number of target atoms:  1.180476E+021
 #     Reaction constant [s^-1]:  2.632282E-11
 #     Decay constant [s^-1]:  1.081353E-01
 #     Spectrum averaged cross section [mb]:  2.632282E+02
 #     Average self-shielding factor:  9.934000E-01
-#     Initial production rate [Bq/(g.h)]:  1.876414E+11
-#     Total activity at EOI [Bq]:  3.107072E+10
-#     Specific activity at EOI [Bq/g]:  9.006005E+10
+#     Initial production rate [Bq/(g.h)]:  1.876414E+011
+#     Total activity at EOI [Bq]:  3.107072E+010
+#     Specific activity at EOI [Bq/g]:  9.006005E+010
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    6.410000E+00 (     0 years   0 days  0 hours  0 minutes  6 seconds)

@@ -15,14 +15,14 @@
 #     A: 174
 #     nuclide: Tm174
 #   parameters: 
-#     Number of target atoms:  1.683462E+21
+#     Number of target atoms:  1.683462E+021
 #     Reaction constant [s^-1]:  1.442713E-27
 #     Decay constant [s^-1]:  2.139343E-03
 #     Spectrum averaged cross section [mb]:  1.442713E-14
 #     Average self-shielding factor:  8.513359E-01
-#     Initial production rate [Bq/(g.h)]:  1.002911E-05
-#     Total activity at EOI [Bq]:  2.426285E-06
-#     Specific activity at EOI [Bq/g]:  4.931473E-06
+#     Initial production rate [Bq/(g.h)]:  1.002911E-005
+#     Total activity at EOI [Bq]:  2.426285E-006
+#     Specific activity at EOI [Bq/g]:  4.931473E-006
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    3.240000E+02 (     0 years   0 days  0 hours  5 minutes 24 seconds)

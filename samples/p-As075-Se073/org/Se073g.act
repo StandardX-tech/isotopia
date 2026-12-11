@@ -18,13 +18,13 @@
 #     E-Beam [MeV]:  4.000000E+01
 #     E-Back [MeV]:  3.000000E+01
 #     Beam current [mA]:  1.500000E-01
-#     Number of target atoms:  7.874004E+21
+#     Number of target atoms:  7.874004E+021
 #     Reaction constant [s^-1]:  9.422235E-11
 #     Decay constant [s^-1]:  2.692880E-05
 #     Spectrum averaged cross section [mb]:  1.006405E+02
-#     Initial production rate [Bq/(mA.h)]:  5.243790E+11
-#     Total activity at EOI [Bq]:  1.036422E+12
-#     Specific activity at EOI [Bq/g]:  1.056893E+12
+#     Initial production rate [Bq/(mA.h)]:  5.243790E+011
+#     Total activity at EOI [Bq]:  1.036422E+012
+#     Specific activity at EOI [Bq/g]:  1.056893E+012
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    2.574000E+04 (     0 years   0 days  7 hours  9 minutes  0 seconds)

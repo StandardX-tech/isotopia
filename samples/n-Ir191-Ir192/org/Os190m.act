@@ -15,14 +15,14 @@
 #     A: 190
 #     nuclide: Os190m
 #   parameters: 
-#     Number of target atoms:  3.531308E+21
+#     Number of target atoms:  3.531308E+021
 #     Reaction constant [s^-1]:  6.472602E-20
 #     Decay constant [s^-1]:  1.166914E-03
 #     Spectrum averaged cross section [mb]:  6.472602E-07
 #     Average self-shielding factor:  8.524144E-01
-#     Initial production rate [Bq/(g.h)]:  1.020615E+06
-#     Total activity at EOI [Bq]:  9.248900E+06
-#     Specific activity at EOI [Bq/g]:  8.257947E+06
+#     Initial production rate [Bq/(g.h)]:  1.020615E+006
+#     Total activity at EOI [Bq]:  9.248900E+006
+#     Specific activity at EOI [Bq/g]:  8.257947E+006
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    5.940000E+02 (     0 years   0 days  0 hours  9 minutes 54 seconds)

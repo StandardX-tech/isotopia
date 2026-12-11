@@ -163,7 +163,7 @@ subroutine prodout
           halflife = '                                      '
           maxprod = '                                      '
         endif
-        write(*, '(1x, a2, i4, 1x, a1, 4es15.6, f10.5, 2es15.6, 2a38)') nuc(iz), ia, isochar(is), &
+        write(*, '(1x, a2, i4, 1x, a1, 4es15.6e3, f10.5, 2es15.6, 2a38)') nuc(iz), ia, isochar(is), &
  &         activity(iz, ia, is, it) * rfac, specactivity(iz, ia, is, it) * rfac / mfac, &
  &        yield(iz, ia, is, 1) * yfac, Niso(iz, ia, is, it), Nisorel(iz, ia, is, it), &
  &        reaction_rate(iz, ia, is), lambda(iz, ia, is), halflife, maxprod

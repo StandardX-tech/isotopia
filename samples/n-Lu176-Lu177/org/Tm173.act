@@ -15,14 +15,14 @@
 #     A: 173
 #     nuclide: Tm173
 #   parameters: 
-#     Number of target atoms:  1.683462E+21
+#     Number of target atoms:  1.683462E+021
 #     Reaction constant [s^-1]:  5.729042E-15
 #     Decay constant [s^-1]:  2.336661E-05
 #     Spectrum averaged cross section [mb]:  5.729042E-02
 #     Average self-shielding factor:  8.513359E-01
-#     Initial production rate [Bq/(g.h)]:  1.616128E+06
-#     Total activity at EOI [Bq]:  8.358153E+06
-#     Specific activity at EOI [Bq/g]:  1.698812E+07
+#     Initial production rate [Bq/(g.h)]:  1.616128E+006
+#     Total activity at EOI [Bq]:  8.358153E+006
+#     Specific activity at EOI [Bq/g]:  1.698812E+007
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    2.966400E+04 (     0 years   0 days  8 hours 14 minutes 24 seconds)

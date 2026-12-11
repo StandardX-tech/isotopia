@@ -15,14 +15,14 @@
 #     A: 177
 #     nuclide: Lu177g
 #   parameters: 
-#     Number of target atoms:  1.683462E+21
+#     Number of target atoms:  1.683462E+021
 #     Reaction constant [s^-1]:  1.072492E-08
 #     Decay constant [s^-1]:  1.206941E-06
 #     Spectrum averaged cross section [mb]:  1.072492E+05
 #     Average self-shielding factor:  8.513359E-01
-#     Initial production rate [Bq/(g.h)]:  1.592809E+11
-#     Total activity at EOI [Bq]:  1.787000E+12
-#     Specific activity at EOI [Bq/g]:  3.632113E+12
+#     Initial production rate [Bq/(g.h)]:  1.592809E+011
+#     Total activity at EOI [Bq]:  1.787000E+012
+#     Specific activity at EOI [Bq/g]:  3.632113E+012
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    5.743010E+05 (     0 years   6 days 15 hours 31 minutes 41 seconds)

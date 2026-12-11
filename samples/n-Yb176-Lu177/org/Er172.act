@@ -15,14 +15,14 @@
 #     A: 172
 #     nuclide: Er172
 #   parameters: 
-#     Number of target atoms:  1.180476E+21
+#     Number of target atoms:  1.180476E+021
 #     Reaction constant [s^-1]:  1.647405E-19
 #     Decay constant [s^-1]:  3.905494E-06
 #     Spectrum averaged cross section [mb]:  1.647404E-06
 #     Average self-shielding factor:  9.934000E-01
-#     Initial production rate [Bq/(g.h)]:  7.898634E+00
-#     Total activity at EOI [Bq]:  5.569452E+01
-#     Specific activity at EOI [Bq/g]:  1.614334E+02
+#     Initial production rate [Bq/(g.h)]:  7.898634E+000
+#     Total activity at EOI [Bq]:  5.569452E+001
+#     Specific activity at EOI [Bq/g]:  1.614334E+002
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    1.774800E+05 (     0 years   2 days  1 hours 18 minutes  0 seconds)

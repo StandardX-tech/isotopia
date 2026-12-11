@@ -339,9 +339,9 @@
 !
 ! ************* Write output block *************************************
 !
-  fmt = '("# ",    a,": ",es13.6)'
+  fmt = '("# ",    a,": ",es14.6e3)'
   if (indent > 0 ) then
-    fmt = '("# ",  x,a,": ",es13.6)'
+    fmt = '("# ",  x,a,": ",es14.6e3)'
     write(fmt(7:8),'(i2)') indent
   endif
   write(1, fmt) trim(key),x

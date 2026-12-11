@@ -15,14 +15,14 @@
 #     A: 171
 #     nuclide: Er171
 #   parameters: 
-#     Number of target atoms:  1.180476E+21
+#     Number of target atoms:  1.180476E+021
 #     Reaction constant [s^-1]:  1.342895E-25
 #     Decay constant [s^-1]:  2.561747E-05
 #     Spectrum averaged cross section [mb]:  1.342895E-12
 #     Average self-shielding factor:  9.934000E-01
-#     Initial production rate [Bq/(g.h)]:  4.145163E-05
-#     Total activity at EOI [Bq]:  1.411850E-04
-#     Specific activity at EOI [Bq/g]:  4.092318E-04
+#     Initial production rate [Bq/(g.h)]:  4.145163E-005
+#     Total activity at EOI [Bq]:  1.411850E-004
+#     Specific activity at EOI [Bq/g]:  4.092318E-004
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    2.705760E+04 (     0 years   0 days  7 hours 30 minutes 57 seconds)

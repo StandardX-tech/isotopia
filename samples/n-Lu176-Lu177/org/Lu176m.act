@@ -15,14 +15,14 @@
 #     A: 176
 #     nuclide: Lu176m
 #   parameters: 
-#     Number of target atoms:  1.683462E+21
+#     Number of target atoms:  1.683462E+021
 #     Reaction constant [s^-1]:  2.844063E-11
 #     Decay constant [s^-1]:  5.296861E-05
 #     Spectrum averaged cross section [mb]:  2.844063E+02
 #     Average self-shielding factor:  8.513359E-01
-#     Initial production rate [Bq/(g.h)]:  1.773251E+10
-#     Total activity at EOI [Bq]:  4.734768E+10
-#     Specific activity at EOI [Bq/g]:  9.623511E+10
+#     Initial production rate [Bq/(g.h)]:  1.773251E+010
+#     Total activity at EOI [Bq]:  4.734768E+010
+#     Specific activity at EOI [Bq/g]:  9.623511E+010
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    1.308600E+04 (     0 years   0 days  3 hours 38 minutes  6 seconds)

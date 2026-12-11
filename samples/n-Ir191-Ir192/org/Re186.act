@@ -15,14 +15,14 @@
 #     A: 186
 #     nuclide: Re186
 #   parameters: 
-#     Number of target atoms:  3.531308E+21
+#     Number of target atoms:  3.531308E+021
 #     Reaction constant [s^-1]:  1.663522E-24
 #     Decay constant [s^-1]:  2.139343E-06
 #     Spectrum averaged cross section [mb]:  1.663522E-11
 #     Average self-shielding factor:  8.524144E-01
-#     Initial production rate [Bq/(g.h)]:  3.358766E-05
-#     Total activity at EOI [Bq]:  8.256041E-04
-#     Specific activity at EOI [Bq/g]:  7.371466E-04
+#     Initial production rate [Bq/(g.h)]:  3.358766E-005
+#     Total activity at EOI [Bq]:  8.256041E-004
+#     Specific activity at EOI [Bq/g]:  7.371466E-004
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    3.240000E+05 (     0 years   3 days 18 hours  0 minutes  0 seconds)

@@ -15,14 +15,14 @@
 #     A: 174
 #     nuclide: Lu174
 #   parameters: 
-#     Number of target atoms:  1.683462E+21
+#     Number of target atoms:  1.683462E+021
 #     Reaction constant [s^-1]:  4.755016E-17
 #     Decay constant [s^-1]:  6.171182E-09
 #     Spectrum averaged cross section [mb]:  4.755016E-04
 #     Average self-shielding factor:  8.513359E-01
-#     Initial production rate [Bq/(g.h)]:  1.762345E+01
-#     Total activity at EOI [Bq]:  2.075925E+02
-#     Specific activity at EOI [Bq/g]:  4.219360E+02
+#     Initial production rate [Bq/(g.h)]:  1.762345E+001
+#     Total activity at EOI [Bq]:  2.075925E+002
+#     Specific activity at EOI [Bq/g]:  4.219360E+002
 #     Irradiation time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Cooling time [s]:    8.640000E+04 (     0 years   1 days  0 hours  0 minutes  0 seconds)
 #     Half-life [s]:    1.123200E+08 (     3 years 204 days  6 hours  0 minutes  0 seconds)
