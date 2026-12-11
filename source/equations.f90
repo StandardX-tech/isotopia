@@ -366,20 +366,22 @@ contains
 !   target_A, Z, A, state                          the fed (daughter) nuclide state
 !   parent_Z, parent_A, parent_state               the decaying parent nuclide state
 !   branching_ratio                                fraction of the parent's decays that end in the daughter state
-! A nuclide with isomeric states has rows for its states and none for their sum, as in inventory.csv. Every state
-! pass 1 solves is written: all but those with no residual production and no decay mode feeding them (the element
-! above the compound nucleus is always solved). Many rows have a zero rate, and many are never made at all:
+! A nuclide with isomeric states has rows for its states and none for their sum, as in inventory.csv, except the
+! target, whose remaining atoms keep their target_remaining row. Every other state pass 1 solves is written: all
+! but those with no residual production and no decay mode feeding them (the element above the compound nucleus is
+! always solved). Many rows have a zero rate, and many are never made at all:
 ! inventory.csv writes only the states that are made. The chains end at the edge of the nuclide grid: a decay to a
 ! nuclide outside it has no feeds row. The same daughter and parent can appear on several rows, one per decay mode,
 ! and their branching ratios add. During irradiation, ISOTOPIA solves
 !   N_T(t) = initial_atoms * exp(-R_T * t) for the target, with R_T its reaction_rate_per_s,
 !   dN_i/dt = R_i * N_T - lambda_i * N_i + sum over feeds of branching_ratio * lambda_p * N_p,
 ! but counts a feed only through the parent's own production by the beam (one decay step), and leaves out the
-! target's decay. A target with a decay constant whose states are not split feeds its daughters during irradiation
+! target's decay. A radioactive target whose states are not split feeds its daughters during irradiation only
 ! through the beam's production of the target nuclide itself, a rate these files leave out (the target_remaining
 ! row's rate is its depletion), so the feeds.csv rows whose parent is the target do not reproduce those daughters'
-! irradiation rows. A target whose states are split has no feeds row from its target_remaining row, so its own
-! decay feeds nothing. A parent state with no coefficients row is never made, so it feeds nothing.
+! irradiation rows. A target whose states are split is a parent only through its states, which the beam makes:
+! the decay of its remaining atoms (the target_remaining row) feeds nothing. A parent state with no coefficients
+! row is never made, so it feeds nothing.
 ! For a natural or enriched target, each target isotope appends its rows, with initial_atoms weighted by its abundance.
 ! The values are held in single precision (initial_atoms is the single-precision product, as in inventory.csv):
 ! 9 significant digits reproduce them exactly.
@@ -396,7 +398,8 @@ contains
     endif
   end subroutine open_coefficients
 !
-! Write the coefficients of nuclide state (iz, ia, is); call it after feeding, which sets its feeds.
+! Write the coefficients and feeds rows of nuclide state (iz, ia, is), skipping the sum of a split nuclide other
+! than the target; call it after feeding, which sets its feeds.
 !
   subroutine write_coefficients
     character(len=16) :: rowkind ! target_remaining or produced
@@ -424,7 +427,7 @@ contains
     enddo
   end subroutine write_coefficients
 !
-! A number with no padding
+! x in es15.8 (9 significant digits, enough for single precision), without leading blanks
 !
   function num(x)
     real(dbl), intent(in) :: x
