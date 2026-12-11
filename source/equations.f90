@@ -160,7 +160,7 @@ subroutine equations
           Nisorel(iz,ia,is,it)=0.
         enddo
         call feeding
-        if (unused()) cycle
+        if (left_out()) cycle
         Tmax(iz,ia,is)=0.
         Tmaxactivity(iz,ia,is)=0.
         do it=1,5
@@ -242,7 +242,7 @@ subroutine equations
     do ia = Acomp, Acomp - Adepth, -1
       do is = -1, Nisomer(iz, ia)
         call feeding
-        if (unused()) cycle
+        if (left_out()) cycle
         lambda_i = dble(lambda(iz, ia, is))
         do it = Ntime + 1, numtime
           TT = dble(Tgrid(it))
@@ -300,7 +300,7 @@ subroutine equations
     do ia = Acomp, Acomp - Adepth, -1
       do is = -1, Nisomer(iz, ia)
         call feeding
-        if (unused()) cycle
+        if (left_out()) cycle
         do it = 1, numtime
           if (Niso(iz, ia, is, it) > 0.) then
             Yexist(iz, ia, is) = .true.
@@ -349,13 +349,14 @@ contains
 !
 ! ******************** Nuclides left out *******************************
 !
-! A nuclide that the beam does not make and no decay feeds is left out. The target is never left out: it holds the
-! depleting target atoms even when nothing makes it, as for a stable target such as Bi-209 under alpha particles.
+! A nuclide that the beam does not make and no decay feeds is left out. The target's total (is = -1) is never left
+! out: it holds the depleting target atoms even when nothing makes the target, as for Bi-209 or Ra-226 under alpha
+! particles below 30 MeV. The target's isomeric states are produced nuclides like any other.
 !
-  logical function unused()
-    unused = iz /= Zcomp + 1 .and. .not. rpexist(iz, ia, is) .and. Nfeed == 0 .and. &
+  logical function left_out()
+    left_out = iz /= Zcomp + 1 .and. .not. rpexist(iz, ia, is) .and. Nfeed == 0 .and. &
  &    .not. (iz == Ztarget .and. ia == Atarget .and. is == -1)
-  end function unused
+  end function left_out
 !
 ! ******************** Feeding decay modes *****************************
 !
