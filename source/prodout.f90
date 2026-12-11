@@ -271,6 +271,9 @@ subroutine prodout
         un(7) = 'h'
         Ncol=7
         call write_quantity(id2,quantity)
+!
+! The header columns are 25 wide to line up with the es25.16e3 data rows below.
+!
         call write_datablock(id2,Ncol,Nout,col,un,25)
         do it = 1, Nout
           act_out = activity(iz, ia, is, it) * rfac
