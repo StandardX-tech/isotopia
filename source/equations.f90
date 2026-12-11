@@ -355,7 +355,7 @@ contains
 !
 ! coefficients.csv and feeds.csv hold the constants of the irradiation equations, so that the inventory can be
 ! evaluated at any irradiation time, or with a different solution of the same equations, without another run.
-! coefficients.csv has one row per solved nuclide state, with the columns
+! coefficients.csv has one row per nuclide state the equations are solved for, with the columns
 !   target_A              mass number of the target isotope the row comes from
 !   Z, A, state, kind     the nuclide state, as in inventory.csv
 !   initial_atoms         atoms at the start of irradiation: the target's atoms on its target_remaining row, else 0
@@ -366,16 +366,20 @@ contains
 !   target_A, Z, A, state                          the fed (daughter) nuclide state
 !   parent_Z, parent_A, parent_state               the decaying parent nuclide state
 !   branching_ratio                                fraction of the parent's decays that end in the daughter state
-! The rows are the states inventory.csv can write: a nuclide with isomeric states has rows for its states and none
-! for their sum. During irradiation, ISOTOPIA solves
+! A nuclide with isomeric states has rows for its states and none for their sum, as in inventory.csv. Every state
+! in the nuclide window that has a production rate or a decay mode feeding it is written, so most rows have a zero
+! rate and are made only if a parent is: inventory.csv writes only the states that are made. During irradiation,
+! ISOTOPIA solves
 !   N_T(t) = initial_atoms * exp(-R_T * t) for the target, with R_T its reaction_rate_per_s,
 !   dN_i/dt = R_i * N_T - lambda_i * N_i + sum over feeds of branching_ratio * lambda_p * N_p,
 ! but counts a feed only through the parent's own production by the beam (one decay step), and leaves out the
-! target's decay. A radioactive target feeds its daughters during irradiation through the beam's production of the
-! target nuclide itself, a rate these files leave out. A parent state with no coefficients row is never made, so it
-! feeds nothing.
+! target's decay. A target with a decay constant feeds its daughters during irradiation through the beam's
+! production of the target nuclide itself, a rate these files leave out, so the target's own feeds.csv rows do not
+! reproduce those daughters' irradiation rows. A parent state with no coefficients row is never made, so it feeds
+! nothing.
 ! For a natural or enriched target, each target isotope appends its rows, with initial_atoms weighted by its abundance.
-! The values are held in single precision: 9 significant digits reproduce them exactly.
+! The values are held in single precision (initial_atoms is the single-precision product, as in inventory.csv):
+! 9 significant digits reproduce them exactly.
 !
   subroutine open_coefficients
     if (iso == 1) then
@@ -395,12 +399,13 @@ contains
     character(len=16) :: rowkind ! target_remaining or produced
     real(dbl)         :: atoms   ! atoms at the start of irradiation
     real(dbl)         :: rate    ! reaction rate per target atom
-    real(dbl)         :: abundance ! abundance of the target isotope (1 for a single-isotope target)
-    abundance = 1.d0
-    if (flagnatural) abundance = dble(abun(iso))
+    real(sgl)         :: abundance ! abundance of the target isotope (1 for a single-isotope target)
+    integer           :: k_f     ! counter for feeding decay mode
+    abundance = 1.
+    if (flagnatural) abundance = abun(iso)
     if (iz == Ztarget .and. ia == Atarget .and. is == -1) then
       rowkind = 'target_remaining'
-      atoms = abundance * dble(N_0)
+      atoms = dble(abundance * N_0)
       rate = dble(reaction_rate(0, 0, -1))
     else
       if (is == -1 .and. Nisomer(iz, ia) >= 0) return
@@ -410,9 +415,9 @@ contains
     endif
     write(11, '(i0, 2(",", i0), 2(",", a), 3(",", a))') Atarget, iz, ia, trim(isochar(is)), trim(rowkind), &
  &    trim(num(atoms)), trim(num(rate)), trim(num(dble(lambda(iz, ia, is))))
-    do ip = 1, Nfeed
+    do k_f = 1, Nfeed
       write(12, '(i0, 2(",", i0), ",", a, 2(",", i0), 2(",", a))') Atarget, iz, ia, trim(isochar(is)), &
- &      Zfeed(ip), Afeed(ip), trim(isochar(isfeed(ip))), trim(num(brfeed(ip)))
+ &      Zfeed(k_f), Afeed(k_f), trim(isochar(isfeed(k_f))), trim(num(brfeed(k_f)))
     enddo
   end subroutine write_coefficients
 !
