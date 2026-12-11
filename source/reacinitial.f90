@@ -62,16 +62,16 @@ subroutine reacinitial
   yearsec = 365.25 * daysec
   Tir = 0.
   do k = 1, 5
-    if (unitTirrad(k) == 'y') Tir = Tir+yearsec*Tirrad_input(k)
-    if (unitTirrad(k) == 'd') Tir = Tir+daysec*Tirrad_input(k)
-    if (unitTirrad(k) == 'h') Tir = Tir+hoursec*Tirrad_input(k)
-    if (unitTirrad(k) == 'm') Tir = Tir+minutesec*Tirrad_input(k)
-    if (unitTirrad(k) == 's') Tir = Tir+Tirrad_input(k)
+    if (unitTirrad(k) == 'y') Tir = Tir+yearsec*Tirrad(k)
+    if (unitTirrad(k) == 'd') Tir = Tir+daysec*Tirrad(k)
+    if (unitTirrad(k) == 'h') Tir = Tir+hoursec*Tirrad(k)
+    if (unitTirrad(k) == 'm') Tir = Tir+minutesec*Tirrad(k)
+    if (unitTirrad(k) == 's') Tir = Tir+Tirrad(k)
   enddo
   if (unitTirrad(1) == ' ') then
-    if (timeunit == 's') Tir = Tirrad_input(1)
-    if (timeunit == 'h') Tir = Tirrad_input(1) * hoursec
-    if (timeunit == 'd') Tir = Tirrad_input(1) * daysec
+    if (timeunit == 's') Tir = Tirrad(1) 
+    if (timeunit == 'h') Tir = Tirrad(1) * hoursec
+    if (timeunit == 'd') Tir = Tirrad(1) * daysec
   endif
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)
@@ -91,16 +91,16 @@ subroutine reacinitial
 !
   Tco = 0.
   do k = 1, 5
-    if (unitTcool(k) == 'y') Tco = Tco+yearsec*Tcool_input(k)
-    if (unitTcool(k) == 'd') Tco = Tco+daysec*Tcool_input(k)
-    if (unitTcool(k) == 'h') Tco = Tco+hoursec*Tcool_input(k)
-    if (unitTcool(k) == 'm') Tco = Tco+minutesec*Tcool_input(k)
-    if (unitTcool(k) == 's') Tco = Tco+Tcool_input(k)
+    if (unitTcool(k) == 'y') Tco = Tco+yearsec*Tcool(k)
+    if (unitTcool(k) == 'd') Tco = Tco+daysec*Tcool(k)
+    if (unitTcool(k) == 'h') Tco = Tco+hoursec*Tcool(k)
+    if (unitTcool(k) == 'm') Tco = Tco+minutesec*Tcool(k)
+    if (unitTcool(k) == 's') Tco = Tco+Tcool(k)
   enddo
   if (unitTcool(1) == ' ') then
-    if (timeunit == 's') Tco = Tcool_input(1)
-    if (timeunit == 'h') Tco = Tcool_input(1) * hoursec
-    if (timeunit == 'd') Tco = Tcool_input(1) * daysec
+    if (timeunit == 's') Tco = Tcool(1) 
+    if (timeunit == 'h') Tco = Tcool(1) * hoursec
+    if (timeunit == 'd') Tco = Tcool(1) * daysec
   endif
 !
 ! Transform back to year, day, hour, minute, second (enabling general input)

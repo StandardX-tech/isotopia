@@ -125,10 +125,8 @@ module A0_isotopia_mod
   character(len=3)               :: yieldunit  ! unit for isotope yield: mug, mg, g, or kg
   character(len=3)               :: timeunit   ! unit for time for production output: s, h or d
   character(len=3)               :: currentunit ! unit for accelerator current: muA, mA, or A
-  integer, dimension(5)          :: Tcool      ! cooling time broken down into y, d, h, m, s (set in reacinitial)
-  integer, dimension(5)          :: Tirrad     ! irradiation time broken down into y, d, h, m, s (set in reacinitial)
-  real(dbl), dimension(5)        :: Tcool_input ! cooling time as given in the input, in unit unitTcool
-  real(dbl), dimension(5)        :: Tirrad_input ! irradiation time as given in the input, in unit unitTirrad
+  integer, dimension(5)          :: Tcool      ! cooling time per unit cooling time unit (y,d,h,m,s)
+  integer, dimension(5)          :: Tirrad     ! irradiation time per unit irradiation time unit
   real(sgl)                      :: Area       ! target area in cm^2
   real(sgl)                      :: thickness  ! target thickness in cm
   real(sgl)                      :: Eback      ! lower end of energy range in MeV for isotope

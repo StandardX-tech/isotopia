@@ -141,11 +141,11 @@ subroutine checkvalue
     error stop 1
   endif
   do k = 1, 5
-    if (.not. (Tirrad_input(k) >= 0. .and. Tirrad_input(k) <= 1.e6)) then
+    if (Tirrad(k) < 0 .or. Tirrad(k) > 1000000) then
       write(*, '(" ISOTOPIA-error: 0 < = Tirrad <= 1.e6")')
       error stop 1
     endif
-    if (.not. (Tcool_input(k) >= 0. .and. Tcool_input(k) <= 1.e6)) then
+    if (Tcool(k) < 0 .or. Tcool(k) > 1000000) then
       write(*, '(" ISOTOPIA-error: 0 < = Tcool <= 1.e6")')
       error stop 1
     endif
@@ -153,12 +153,12 @@ subroutine checkvalue
   do k = 1, 5
     if (unitTirrad(k) /= ' ' .and. unitTirrad(k) /= 'y' .and. unitTirrad(k) /= 'd' .and. unitTirrad(k) /= 'h' .and. &
       unitTirrad(k) /= 'm' .and. unitTirrad(k) /= 's') then
-      write(*, '(" ISOTOPIA-error: wrong unit for Tirrad = ", es15.8)') Tirrad_input(k)
+      write(*, '(" ISOTOPIA-error: wrong unit for Tirrad = ", i9)') Tirrad(k)
       error stop 1
     endif
     if (unitTcool(k) /= ' ' .and. unitTcool(k) /= 'y' .and. unitTcool(k) /= 'd' .and. unitTcool(k) /= 'h' .and. &
       unitTcool(k) /= 'm' .and. unitTcool(k) /= 's') then
-      write(*, '(" ISOTOPIA-error: wrong unit for Tcool = ", es15.8)') Tcool_input(k)
+      write(*, '(" ISOTOPIA-error: wrong unit for Tcool = ", i9)') Tcool(k)
       error stop 1
     endif
   enddo
