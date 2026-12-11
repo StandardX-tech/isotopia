@@ -373,10 +373,10 @@ contains
 !   N_T(t) = initial_atoms * exp(-R_T * t) for the target, with R_T its reaction_rate_per_s,
 !   dN_i/dt = R_i * N_T - lambda_i * N_i + sum over feeds of branching_ratio * lambda_p * N_p,
 ! but counts a feed only through the parent's own production by the beam (one decay step), and leaves out the
-! target's decay. A target with a decay constant feeds its daughters during irradiation through the beam's
-! production of the target nuclide itself, a rate these files leave out, so the target's own feeds.csv rows do not
-! reproduce those daughters' irradiation rows. A parent state with no coefficients row is never made, so it feeds
-! nothing.
+! target's decay. A target with a decay constant whose states are not split feeds its daughters during irradiation
+! through the beam's production of the target nuclide itself, a rate these files leave out (the target_remaining
+! row's rate is its depletion), so the feeds.csv rows whose parent is the target do not reproduce those daughters'
+! irradiation rows. A parent state with no coefficients row is never made, so it feeds nothing.
 ! For a natural or enriched target, each target isotope appends its rows, with initial_atoms weighted by its abundance.
 ! The values are held in single precision (initial_atoms is the single-precision product, as in inventory.csv):
 ! 9 significant digits reproduce them exactly.
