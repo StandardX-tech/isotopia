@@ -367,9 +367,9 @@ contains
 !   parent_Z, parent_A, parent_state               the decaying parent nuclide state
 !   branching_ratio                                fraction of the parent's decays that end in the daughter state
 ! A nuclide with isomeric states has rows for its states and none for their sum, as in inventory.csv. Every state
-! in the nuclide window that has a production rate or a decay mode feeding it is written, so most rows have a zero
-! rate and are made only if a parent is: inventory.csv writes only the states that are made. During irradiation,
-! ISOTOPIA solves
+! pass 1 solves is written: all but those with no residual production and no decay mode feeding them (the element
+! above the compound nucleus is always solved). Most rows have a zero rate, and many are never made at all:
+! inventory.csv writes only the states that are made. During irradiation, ISOTOPIA solves
 !   N_T(t) = initial_atoms * exp(-R_T * t) for the target, with R_T its reaction_rate_per_s,
 !   dN_i/dt = R_i * N_T - lambda_i * N_i + sum over feeds of branching_ratio * lambda_p * N_p,
 ! but counts a feed only through the parent's own production by the beam (one decay step), and leaves out the
