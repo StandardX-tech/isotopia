@@ -148,6 +148,7 @@ subroutine equations
 !
 ! ******************** Pass 1: irradiation *****************************
 !
+  call open_coefficients
   do iz = Zcomp + 1, Zcomp + 1 - Zdepth, -1
     do it=0,numtime
       Nisotot(iz,it)=0.
@@ -161,6 +162,7 @@ subroutine equations
         enddo
         call feeding
         if (left_out()) cycle
+        call write_coefficients
         Tmax(iz,ia,is)=0.
         Tmaxactivity(iz,ia,is)=0.
         do it=1,5
@@ -235,6 +237,8 @@ subroutine equations
       enddo
     enddo
   enddo
+  close (unit = 11)
+  close (unit = 12)
 !
 ! ******************** Pass 2: cooling *********************************
 !
@@ -346,6 +350,80 @@ subroutine equations
   enddo
   return
 contains
+!
+! ******************** Closed-form coefficients ************************
+!
+! coefficients.csv and feeds.csv hold the constants of the irradiation equations, so that the inventory can be
+! evaluated at any irradiation time, or with a different solution of the same equations, without another run.
+! coefficients.csv has one row per solved nuclide state, with the columns
+!   target_A              mass number of the target isotope the row comes from
+!   Z, A, state, kind     the nuclide state, as in inventory.csv
+!   initial_atoms         atoms at the start of irradiation: the target's atoms on its target_remaining row, else 0
+!   reaction_rate_per_s   reaction rate per target atom [1/s]: into this state on a produced row, and the target's
+!                         depletion rate (all nonelastic reactions) on the target_remaining row
+!   decay_constant_per_s  decay constant [1/s]
+! feeds.csv has one row per decay mode that feeds a solved nuclide state, with the columns
+!   target_A, Z, A, state                          the fed (daughter) nuclide state
+!   parent_Z, parent_A, parent_state               the decaying parent nuclide state
+!   branching_ratio                                fraction of the parent's decays that end in the daughter state
+! The rows are the states inventory.csv can write: a nuclide with isomeric states has rows for its states and none
+! for their sum. During irradiation, ISOTOPIA solves
+!   N_T(t) = initial_atoms * exp(-R_T * t) for the target, with R_T its reaction_rate_per_s,
+!   dN_i/dt = R_i * N_T - lambda_i * N_i + sum over feeds of branching_ratio * lambda_p * N_p,
+! but counts a feed only through the parent's own production by the beam (one decay step), and leaves out the
+! target's decay. A radioactive target feeds its daughters during irradiation through the beam's production of the
+! target nuclide itself, a rate these files leave out. A parent state with no coefficients row is never made, so it
+! feeds nothing.
+! For a natural or enriched target, each target isotope appends its rows, with initial_atoms weighted by its abundance.
+! The values are held in single precision: 9 significant digits reproduce them exactly.
+!
+  subroutine open_coefficients
+    if (iso == 1) then
+      open (unit = 11, file = 'coefficients.csv', status = 'replace')
+      write(11, '(a)') 'target_A,Z,A,state,kind,initial_atoms,reaction_rate_per_s,decay_constant_per_s'
+      open (unit = 12, file = 'feeds.csv', status = 'replace')
+      write(12, '(a)') 'target_A,Z,A,state,parent_Z,parent_A,parent_state,branching_ratio'
+    else
+      open (unit = 11, file = 'coefficients.csv', status = 'old', position = 'append')
+      open (unit = 12, file = 'feeds.csv', status = 'old', position = 'append')
+    endif
+  end subroutine open_coefficients
+!
+! Write the coefficients of nuclide state (iz, ia, is); call it after feeding, which sets its feeds.
+!
+  subroutine write_coefficients
+    character(len=16) :: rowkind ! target_remaining or produced
+    real(dbl)         :: atoms   ! atoms at the start of irradiation
+    real(dbl)         :: rate    ! reaction rate per target atom
+    real(dbl)         :: abundance ! abundance of the target isotope (1 for a single-isotope target)
+    abundance = 1.d0
+    if (flagnatural) abundance = dble(abun(iso))
+    if (iz == Ztarget .and. ia == Atarget .and. is == -1) then
+      rowkind = 'target_remaining'
+      atoms = abundance * dble(N_0)
+      rate = dble(reaction_rate(0, 0, -1))
+    else
+      if (is == -1 .and. Nisomer(iz, ia) >= 0) return
+      rowkind = 'produced'
+      atoms = 0.d0
+      rate = dble(reaction_rate(iz, ia, is))
+    endif
+    write(11, '(i0, 2(",", i0), 2(",", a), 3(",", a))') Atarget, iz, ia, trim(isochar(is)), trim(rowkind), &
+ &    trim(num(atoms)), trim(num(rate)), trim(num(dble(lambda(iz, ia, is))))
+    do ip = 1, Nfeed
+      write(12, '(i0, 2(",", i0), ",", a, 2(",", i0), 2(",", a))') Atarget, iz, ia, trim(isochar(is)), &
+ &      Zfeed(ip), Afeed(ip), trim(isochar(isfeed(ip))), trim(num(brfeed(ip)))
+    enddo
+  end subroutine write_coefficients
+!
+! A number with no padding
+!
+  function num(x)
+    real(dbl), intent(in) :: x
+    character(len=15)     :: num
+    write(num, '(es15.8)') x
+    num = adjustl(num)
+  end function num
 !
 ! ******************** Nuclides left out *******************************
 !
