@@ -1,0 +1,93 @@
+subroutine runtable
+!
+!-----------------------------------------------------------------------------------------------------------------------------------
+! Purpose: Write the run table: atoms and activity per nuclide state and output time, as CSV
+!
+! Revision    Date      Author      Quality  Description
+! ======================================================
+!    1     2026-12-11   StandardX               Original code
+!-----------------------------------------------------------------------------------------------------------------------------------
+!
+! The file inventory.csv has one row per nuclide state per output time, with the columns
+!   target_A     mass number of the target isotope the row comes from
+!   Z, A, state  the nuclide and its state: g, m or n (g for a nuclide without isomeric states)
+!   kind         target_remaining for the target's own remaining atoms, produced for everything else
+!   time_s       time since the start of irradiation [s]
+!   atoms        number of atoms
+!   activity_Bq  activity [Bq]
+!
+! A nuclide with isomeric states has a row per state and none for their sum. States of the target nuclide made by the
+! beam or by decay are produced rows of their own, apart from the target_remaining row.
+! For a natural or enriched target, each target isotope's calculation appends its rows weighted by its abundance,
+! so summing a nuclide's rows over target_A gives the merged result that natural.f90 writes.
+! The atoms and activities are held in single precision: 9 significant digits reproduce them exactly.
+!
+! *** Use data from other modules
+  use A0_isotopia_mod
+!
+! *** Declaration of local data
+!
+  implicit none
+  character(len=1), parameter :: statechar(-1:2) = (/ 'g', 'g', 'm', 'n' /) ! state per isomer counter
+  character(len=16) :: kind  ! target_remaining or produced
+  integer           :: ia    ! mass number of nuclide
+  integer           :: is    ! isotope counter: -1=total, 0=ground state 1=isomer
+  integer           :: it    ! counter for time points
+  integer           :: iz    ! charge number of nuclide
+  real(sgl)         :: w     ! abundance of the target isotope
+  real(dbl)         :: t     ! time
+!
+! ******************** Open the file ***********************************
+!
+! The first (or only) target isotope starts the file, the others of a natural target append to it.
+!
+  if (iso == 1) then
+    open (unit = 1, file = 'inventory.csv', status = 'replace')
+    write(1, '(a)') 'target_A,Z,A,state,kind,time_s,atoms,activity_Bq'
+  else
+    open (unit = 1, file = 'inventory.csv', status = 'old', position = 'append')
+  endif
+  w = 1.
+  if (flagnatural) w = abun(iso)
+!
+! ******************** Rows ********************************************
+!
+  do iz = Zcomp + 1, Zcomp + 1 - Zdepth, -1
+    do ia = Acomp, Acomp - Adepth, -1
+      do is = -1, Nisomer(iz, ia)
+        if ( .not. Yexist(iz, ia, is)) cycle
+        if (iz == Ztarget .and. ia == Atarget .and. is == -1) then
+          kind = 'target_remaining'
+        else
+          if (is == -1 .and. Nisomer(iz, ia) >= 0) cycle
+          kind = 'produced'
+        endif
+        do it = 1, Nout
+!
+! The times are computed from the whole-second input times rather than taken from the single-precision Tgrid,
+! so the end of irradiation is written as exactly the irradiation time.
+!
+          if (it <= Ntime) then
+            t = dble(Tir) * it / Ntime
+          else
+            t = dble(Tir) + dble(Tco) * (it - Ntime) / (numtime - Ntime)
+          endif
+          write(1, '(i0, 2(",", i0), 2(",", a), 3(",", a))') Atarget, iz, ia, statechar(is), trim(kind), &
+ &          trim(num(t)), trim(num(dble(w * Niso(iz, ia, is, it)))), trim(num(dble(w * activity(iz, ia, is, it))))
+        enddo
+      enddo
+    enddo
+  enddo
+  close (unit = 1)
+  return
+contains
+!
+! A number with 9 significant digits and no padding
+!
+  function num(x)
+    real(dbl), intent(in) :: x
+    character(len=15)     :: num
+    write(num, '(es15.8)') x
+    num = adjustl(num)
+  end function num
+end subroutine runtable
