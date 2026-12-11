@@ -201,6 +201,13 @@ subroutine crosssections(iz, ia, is)
         error stop 1
       endif
       if (k0 <= 1 .or. (E >= Eback .and. E <= Ebeam .and. xs > 0.)) flagpositive = .true.
+!
+! [Eback, Ebeam] can lie between two tabulated energies, which the point test above misses, while the integration
+! interpolates across them. Ein(iE) is the previous tabulated point here, as iE is not yet incremented.
+!
+      if (iE > 0) then
+        if (Ein(iE) < Ebeam .and. E > Eback .and. (xs > 0. .or. xsrp(iE) > 0.)) flagpositive = .true.
+      endif
       iE = iE + 1
       if (iE > numen) then
         write(*, '(" ISOTOPIA-error: too many incident energies: increase numen in A0_isotopia_mod.f90")')
