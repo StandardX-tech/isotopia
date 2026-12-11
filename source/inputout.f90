@@ -93,12 +93,25 @@ subroutine inputout
 ! Target
 !
   write(*, '(" #"/" # Target"/" #")')
+!
+! Times may be real; a whole number is still echoed as an integer.
+!
   do i = 1, 5
-    if (Tirrad(i) > 0) write(*, '(" Tirrad      ", i9, "     Tirrad       ", a1, " irradiation time")') Tirrad(i), unitTirrad(i)
+    if (Tirrad_input(i) == aint(Tirrad_input(i))) then
+      if (Tirrad_input(i) > 0.) write(*, '(" Tirrad      ", i9, "     Tirrad       ", a1, " irradiation time")') &
+ &      int(Tirrad_input(i)), unitTirrad(i)
+    else
+      write(*, '(" Tirrad      ", es15.8, "     Tirrad       ", a1, " irradiation time")') Tirrad_input(i), unitTirrad(i)
+    endif
   enddo
   write(*, '(" Area              ", f7.3, " Area         target area in cm^2")') Area
   do i = 1, 5
-    if (Tcool(i) > 0) write(*, '(" Tcool       ", i9, "     Tcool        ", a1, " cooling time")') Tcool(i), unitTcool(i)
+    if (Tcool_input(i) == aint(Tcool_input(i))) then
+      if (Tcool_input(i) > 0.) write(*, '(" Tcool       ", i9, "     Tcool        ", a1, " cooling time")') &
+ &      int(Tcool_input(i)), unitTcool(i)
+    else
+      write(*, '(" Tcool       ", es15.8, "     Tcool        ", a1, " cooling time")') Tcool_input(i), unitTcool(i)
+    endif
   enddo
   if (rho_target /= -1.) write(*, '(" rho               ", f7.3, " rho_target   target density [g/cm^3] ")') rho_target
   if (targetmass_input /= -1.) write(*, '(" targetmass    ", f7.3, " targetmass_input target mass ")') targetmass_input

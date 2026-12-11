@@ -73,7 +73,7 @@ subroutine equations
   integer, dimension(maxfeed) :: isfeed ! isomeric state of parent per feeding decay mode
   integer, dimension(maxfeed) :: Zfeed  ! Z of parent per feeding decay mode
   real(dbl), dimension(maxfeed) :: brfeed ! branching ratio per feeding decay mode
-  real(sgl) :: dT      ! time step
+  real(dbl) :: dT      ! time step
   real(sgl) :: N_p     ! number of isotopes for parent
   real(dbl) :: enum_i  ! constant
   real(dbl) :: enum_p  ! constant

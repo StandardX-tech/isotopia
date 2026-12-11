@@ -59,7 +59,7 @@ subroutine input
   integer            :: iz          ! charge number of residual nucleus
   integer            :: k           ! designator for particle
   integer            :: lental      ! length of string
-  real(sgl)          :: T
+  real(dbl)          :: T
 !
 ! ************ Read first set of variables from input lines ************
 !
@@ -83,13 +83,13 @@ subroutine input
   fgamma = 0.3
   thickness = 0.05
   T = 0
-  Tirrad = 0
+  Tirrad_input = 0.
   unitTirrad = ' '
-  Tcool = 0
+  Tcool_input = 0.
   unitTcool = ' '
-  Tirrad(1) = 1
+  Tirrad_input(1) = 1.
   unitTirrad(1) = 'd'
-  Tcool(1) = 1
+  Tcool_input(1) = 1.
   unitTcool(1) = 'd'
   rho_target = -1.
   targetmass_input = -1.
@@ -217,12 +217,12 @@ Loop1:  do i = 1, nlines
       cycle
     endif
     if (key == 'tirrad') then
-      Tirrad(1) = 0
+      Tirrad_input(1) = 0.
       unitTirrad(1) = ' '
       do k = 1, 5
         read(word(2*k), *, iostat = istat) T
         if (istat /= 0) cycle Loop1
-        Tirrad(k) = int(T)
+        Tirrad_input(k) = T
         read(word(2*k+1), '(a1)', iostat = istat) unitTirrad(k)
         if (istat /= 0) call read_error(line, istat)
       enddo
@@ -244,12 +244,12 @@ Loop1:  do i = 1, nlines
       cycle
     endif
     if (key == 'tcool') then
-      Tcool(1) = 0
+      Tcool_input(1) = 0.
       unitTcool(1) = ' '
       do k = 1, 5
         read(word(2 * k), * , iostat = istat) T
         if (istat /= 0) cycle Loop1
-        Tcool(k) = int(T)
+        Tcool_input(k) = T
         read(word(2 * k + 1), '(a1)' , iostat = istat) unitTcool(k)
         if (istat /= 0) call read_error(line, istat)
       enddo

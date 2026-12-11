@@ -127,6 +127,8 @@ module A0_isotopia_mod
   character(len=3)               :: currentunit ! unit for accelerator current: muA, mA, or A
   integer, dimension(5)          :: Tcool      ! cooling time per unit cooling time unit (y,d,h,m,s)
   integer, dimension(5)          :: Tirrad     ! irradiation time per unit irradiation time unit
+  real(dbl), dimension(5)        :: Tcool_input  ! cooling time per unit as given in the input
+  real(dbl), dimension(5)        :: Tirrad_input ! irradiation time per unit as given in the input
   real(sgl)                      :: Area       ! target area in cm^2
   real(sgl)                      :: thickness  ! target thickness in cm
   real(sgl)                      :: Eback      ! lower end of energy range in MeV for isotope
@@ -182,9 +184,9 @@ module A0_isotopia_mod
   integer, dimension(0:numZ,0:numA,-1:numisom,5)           :: Tp           ! irradiation time with maximal yield per time unit
   real(sgl)                                                :: N_0          ! number of original target atoms
   real(sgl)                                                :: N_0_nat      ! number of original target atoms
-  real(sgl), dimension(0:numtime)                          :: Tgrid        ! time
-  real(sgl)                                                :: Tir          ! irradiation time per unit
-  real(sgl)                                                :: Tco          ! cooling time per unit
+  real(dbl), dimension(0:numtime)                          :: Tgrid        ! time
+  real(dbl)                                                :: Tir          ! irradiation time per unit
+  real(dbl)                                                :: Tco          ! cooling time per unit
   real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Niso         ! number of isotopes produced after irradiation
   real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: activity     ! activity of produced isotope in MBq
   real(sgl), dimension(0:numZ,0:numA,-1:numisom,0:numtime) :: Nisonat      ! number of isotopes produced after irradiation
