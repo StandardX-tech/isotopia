@@ -222,6 +222,10 @@ Loop1:  do i = 1, nlines
       do k = 1, 5
         read(word(2*k), *, iostat = istat) T
         if (istat /= 0) cycle Loop1
+        if (T /= aint(T)) then
+          write(*, '(" ISOTOPIA-error: Tirrad must be a whole number per unit, got ", es12.5, "; use smaller units (1 h 30 m)")') T
+          error stop 1
+        endif
         Tirrad(k) = int(T)
         read(word(2*k+1), '(a1)', iostat = istat) unitTirrad(k)
         if (istat /= 0) call read_error(line, istat)
@@ -249,6 +253,10 @@ Loop1:  do i = 1, nlines
       do k = 1, 5
         read(word(2 * k), * , iostat = istat) T
         if (istat /= 0) cycle Loop1
+        if (T /= aint(T)) then
+          write(*, '(" ISOTOPIA-error: Tcool must be a whole number per unit, got ", es12.5, "; use smaller units (1 h 30 m)")') T
+          error stop 1
+        endif
         Tcool(k) = int(T)
         read(word(2 * k + 1), '(a1)' , iostat = istat) unitTcool(k)
         if (istat /= 0) call read_error(line, istat)
