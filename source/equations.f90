@@ -352,6 +352,7 @@ contains
 ! A nuclide that the beam does not make and no decay feeds is left out. The target's total (is = -1) is never left
 ! out: it holds the depleting target atoms even when nothing makes the target, as for Bi-209 or Ra-226 under alpha
 ! particles below 30 MeV. The target's isomeric states are produced nuclides like any other.
+! Call it after feeding: it reads Nfeed and the loop indices iz, ia, is from the host.
 !
   logical function left_out()
     left_out = iz /= Zcomp + 1 .and. .not. rpexist(iz, ia, is) .and. Nfeed == 0 .and. &
