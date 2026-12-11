@@ -78,13 +78,13 @@ subroutine reacinitial
 !
   TT = Tir
   Tirrad(1) = int(TT / yearsec)
-  TT = TT - Tirrad(1) * yearsec
+  TT = TT - dble(Tirrad(1)) * yearsec
   Tirrad(2) = int(TT / daysec)
-  TT = TT - Tirrad(2) * daysec
+  TT = TT - dble(Tirrad(2)) * daysec
   Tirrad(3) = int(TT / hoursec)
-  TT = TT - Tirrad(3) * hoursec
+  TT = TT - dble(Tirrad(3)) * hoursec
   Tirrad(4) = int(TT / minutesec)
-  TT = TT - Tirrad(4) * minutesec
+  TT = TT - dble(Tirrad(4)) * minutesec
   Tirrad(5) = int(TT)
 !
 ! Determine cool time in seconds
@@ -107,13 +107,13 @@ subroutine reacinitial
 !
   TT = Tco
   Tcool(1) = int(TT / yearsec)
-  TT = TT - Tcool(1) * yearsec
+  TT = TT - dble(Tcool(1)) * yearsec
   Tcool(2) = int(TT / daysec)
-  TT = TT - Tcool(2) * daysec
+  TT = TT - dble(Tcool(2)) * daysec
   Tcool(3) = int(TT / hoursec)
-  TT = TT - Tcool(3) * hoursec
+  TT = TT - dble(Tcool(3)) * hoursec
   Tcool(4) = int(TT / minutesec)
-  TT = TT - Tcool(4) * minutesec
+  TT = TT - dble(Tcool(4)) * minutesec
   Tcool(5) = int(TT)
 !
 ! ******************* Initial compound nucleus *************************

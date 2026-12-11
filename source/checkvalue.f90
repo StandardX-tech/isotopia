@@ -141,11 +141,11 @@ subroutine checkvalue
     error stop 1
   endif
   do k = 1, 5
-    if (Tirrad_input(k) < 0. .or. Tirrad_input(k) > 1.e6) then
+    if (.not. (Tirrad_input(k) >= 0. .and. Tirrad_input(k) <= 1.e6)) then
       write(*, '(" ISOTOPIA-error: 0 < = Tirrad <= 1.e6")')
       error stop 1
     endif
-    if (Tcool_input(k) < 0. .or. Tcool_input(k) > 1.e6) then
+    if (.not. (Tcool_input(k) >= 0. .and. Tcool_input(k) <= 1.e6)) then
       write(*, '(" ISOTOPIA-error: 0 < = Tcool <= 1.e6")')
       error stop 1
     endif
