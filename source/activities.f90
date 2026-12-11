@@ -128,7 +128,7 @@ subroutine activities
       enddo
     enddo
 !
-! The fractions need the element totals summed over every nuclide and every target isotope first.
+! Once, after the last target isotope: the fractions need Nisototnat summed over every nuclide and target isotope.
 !
     if (iso == isonum) then
       do iz = Zcomp + 1, Zcomp + 1 - Zdepth, -1
@@ -137,7 +137,7 @@ subroutine activities
           if (Nisototnat(iz, it) == 0.) cycle
           do ia = Acomp, Acomp - Adepth, -1
 !
-! Every isomer slot, because an earlier target isotope may have produced more states than the last one's Nisomer.
+! Every isomer slot: an earlier target isotope may have produced more states than Nisomer now holds.
 !
             do is = -1, numisom
               Nisorelnat(iz, ia, is, it) = Nisonat(iz, ia, is, it) / Nisototnat(iz, it)
