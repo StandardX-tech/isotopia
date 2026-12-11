@@ -137,7 +137,7 @@ subroutine activities
           if (Nisototnat(iz, it) == 0.) cycle
           do ia = Acomp, Acomp - Adepth, -1
 !
-! Every isomer slot, because an earlier target isotope may have produced states the last one's tables lack.
+! Every isomer slot, because an earlier target isotope may have produced more states than the last one's Nisomer.
 !
             do is = -1, numisom
               Nisorelnat(iz, ia, is, it) = Nisonat(iz, ia, is, it) / Nisototnat(iz, it)
